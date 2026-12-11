@@ -1,0 +1,23 @@
+{
+  "project_root": "/home/piotr/projects/SQUIP",
+  "molecule": "glycine",
+  "forcefield": "amber99sb",
+  "water_model": "tip4pew",
+  "temperature": 300.0,
+  "nmol": 50,
+  "box_nm": 5.4,
+  "prod_ns": 10.0,
+  "frame_fs": 100.0,
+  "dt_fs": 2.0,
+  "ntomp": 12,
+  "seed": 20261203,
+  "window_ps": 60.0,
+  "window_step": 0,
+  "q_max": 2.5,
+  "max_q_points": 500,
+  "num_q_bins": 30,
+  "disk_budget_gb": 40.0,
+  "keep_intermediates": false,
+  "selection": "",
+  "msd_check": true
+}

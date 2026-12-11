@@ -1,0 +1,144 @@
+{
+  "stages": {
+    "prepare_system": {
+      "params": {
+        "molecule": "glycine",
+        "sequence": "GG",
+        "forcefield": "charmm27",
+        "water_model": "tip3p",
+        "nmol": 50,
+        "box_nm": 5.4,
+        "concentration_M": 0.0,
+        "seed": 20261307
+      },
+      "result": {
+        "gro": "/home/piotr/projects/SQUIP/running/runs/p7_GG_charmm27_300K_s20261307/01_prepare_system/neutral.gro",
+        "top": "/home/piotr/projects/SQUIP/running/runs/p7_GG_charmm27_300K_s20261307/01_prepare_system/topol.top",
+        "n_atoms": 14986,
+        "n_solute": 50
+      }
+    },
+    "energy_minimize": {
+      "params": {
+        "forcefield": "charmm27",
+        "reproducible": false
+      },
+      "result": {
+        "gro": "/home/piotr/projects/SQUIP/running/runs/p7_GG_charmm27_300K_s20261307/02_energy_minimize/em.gro",
+        "top": "/home/piotr/projects/SQUIP/running/runs/p7_GG_charmm27_300K_s20261307/01_prepare_system/topol.top"
+      }
+    },
+    "nvt_equilibrate": {
+      "params": {
+        "forcefield": "charmm27",
+        "temperature": 300.0,
+        "seed": 20261307,
+        "reproducible": false
+      },
+      "result": {
+        "gro": "/home/piotr/projects/SQUIP/running/runs/p7_GG_charmm27_300K_s20261307/03_nvt_equilibrate/nvt.gro",
+        "cpt": "/home/piotr/projects/SQUIP/running/runs/p7_GG_charmm27_300K_s20261307/03_nvt_equilibrate/nvt.cpt",
+        "top": "/home/piotr/projects/SQUIP/running/runs/p7_GG_charmm27_300K_s20261307/01_prepare_system/topol.top"
+      }
+    },
+    "npt_equilibrate": {
+      "params": {
+        "forcefield": "charmm27",
+        "temperature": 300.0,
+        "seed": 20261307,
+        "reproducible": false
+      },
+      "result": {
+        "gro": "/home/piotr/projects/SQUIP/running/runs/p7_GG_charmm27_300K_s20261307/04_npt_equilibrate/npt.gro",
+        "cpt": "/home/piotr/projects/SQUIP/running/runs/p7_GG_charmm27_300K_s20261307/04_npt_equilibrate/npt.cpt",
+        "top": "/home/piotr/projects/SQUIP/running/runs/p7_GG_charmm27_300K_s20261307/01_prepare_system/topol.top",
+        "density": 1041.5420245888224,
+        "mean_box_nm": [
+          5.264249801635742,
+          5.264249801635742,
+          5.264249801635742
+        ],
+        "box_drift_nm_per_ns": 0.006949827128716053
+      }
+    },
+    "production_md": {
+      "params": {
+        "forcefield": "charmm27",
+        "temperature": 300.0,
+        "prod_ns": 10.0,
+        "frame_fs": 100.0,
+        "dt_fs": 2.0,
+        "seed": 20261307,
+        "reproducible": false
+      },
+      "result": {
+        "xtc": "/home/piotr/projects/SQUIP/running/runs/p7_GG_charmm27_300K_s20261307/05_production_md/prod.xtc",
+        "tpr": "/home/piotr/projects/SQUIP/running/runs/p7_GG_charmm27_300K_s20261307/05_production_md/prod.tpr",
+        "gro": "/home/piotr/projects/SQUIP/running/runs/p7_GG_charmm27_300K_s20261307/05_production_md/prod.gro",
+        "cpt": "/home/piotr/projects/SQUIP/running/runs/p7_GG_charmm27_300K_s20261307/05_production_md/prod.cpt",
+        "edr": "/home/piotr/projects/SQUIP/running/runs/p7_GG_charmm27_300K_s20261307/05_production_md/prod.edr",
+        "top": "/home/piotr/projects/SQUIP/running/runs/p7_GG_charmm27_300K_s20261307/01_prepare_system/topol.top",
+        "box_nm": [
+          5.264249801635742,
+          5.264249801635742,
+          5.264249801635742
+        ],
+        "mean_T_K": 300.1922081197605,
+        "mean_P_bar": 16.12376933766234,
+        "sem_P_bar": 6.493150386166535,
+        "n_frames": 100001
+      }
+    },
+    "compute_sqw": {
+      "params": {
+        "window_ps": 60.0,
+        "window_step": 0,
+        "q_max": 2.5,
+        "max_q_points": 500,
+        "num_q_bins": 30,
+        "n_blocks": 5,
+        "selection": "moltype Protein*"
+      },
+      "result": {
+        "arrays_npz": "/home/piotr/projects/SQUIP/running/runs/p7_GG_charmm27_300K_s20261307/06_compute_sqw/GG_charmm27_tip3p_300K_solute_sqw_arrays.npz",
+        "n_blocks": 5,
+        "block_frames": 20000,
+        "n_selected_atoms": 850,
+        "n_atoms_total": 14986,
+        "averaged_npz": "/home/piotr/projects/SQUIP/running/runs/p7_GG_charmm27_300K_s20261307/06_compute_sqw/GG_charmm27_tip3p_300K_solute_sqw_averaged.npz",
+        "neutron_npz": "/home/piotr/projects/SQUIP/running/runs/p7_GG_charmm27_300K_s20261307/06_compute_sqw/GG_charmm27_tip3p_300K_solute_sqw_neutron.npz",
+        "tpr": "/home/piotr/projects/SQUIP/running/runs/p7_GG_charmm27_300K_s20261307/05_production_md/prod.tpr",
+        "xtc": "/home/piotr/projects/SQUIP/running/runs/p7_GG_charmm27_300K_s20261307/05_production_md/prod.xtc",
+        "box_nm": 5.264249801635742,
+        "n_frames": 100001,
+        "dt_fs": 100.00000149011612,
+        "window_size": 600,
+        "window_step": 600,
+        "f_incoh_t0_expected": 0.05671960496463366
+      }
+    },
+    "analyze_results": {
+      "params": {
+        "window_ps": 60.0,
+        "window_step": 0,
+        "q_max": 2.5,
+        "max_q_points": 500,
+        "num_q_bins": 30,
+        "n_blocks": 5,
+        "selection": "moltype Protein*",
+        "msd_check": true,
+        "fit_start_ps": 0.1,
+        "fit_end_ps": 30.0,
+        "q_max_fit": 1.0,
+        "viscosity_mpa_s": null,
+        "viscosity_source": ""
+      },
+      "result": {
+        "results_json": "/home/piotr/projects/SQUIP/running/runs/p7_GG_charmm27_300K_s20261307/07_analyze_results/results.json",
+        "D_total_cm2_s": 1.2155831481382447e-05,
+        "D_H_cm2_s": 1.295726964685553e-05,
+        "D_total_m2_s": 1.2155831481382448e-09
+      }
+    }
+  }
+}

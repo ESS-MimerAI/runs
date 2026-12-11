@@ -1,0 +1,18 @@
+{
+  "params": {
+    "forcefield": "charmm27",
+    "temperature": 350.0,
+    "prod_ns": 10.0,
+    "frame_fs": 100.0,
+    "dt_fs": 2.0,
+    "seed": 20261304,
+    "reproducible": false
+  },
+  "mean_box_nm": [
+    5.365041255950928,
+    5.365041255950928,
+    5.365041255950928
+  ],
+  "npt_gro_sha256": "395dfa619ed07ca6f25889e61f84722cee329dfcf16835f6683c14f0b03185fd",
+  "top_sha256": "50d7a50d55e0c02d99a7f13cb4d1b061265fa7bb6140567048cfd9dba84e5a87"
+}

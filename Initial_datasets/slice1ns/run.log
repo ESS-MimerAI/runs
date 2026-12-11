@@ -1,0 +1,525 @@
+2026-12-03 20:47:08,031 INFO [squip.pipeline] [1/7] prepare_system -> /home/piotr/projects/SQUIP/running/runs/slice1ns/01_prepare_system
+2026-12-03 20:47:08,033 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx pdb2gmx -f /home/piotr/projects/SQUIP/inputs/structures/glycine_zw_amber.pdb -o peptide.gro -p topol.top -ff amber99sb-ildn -water select -ignh
+2026-12-03 20:47:08,054 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx insert-molecules -ci peptide.gro -nmol 50 -seed 20261203 -box 5.4 5.4 5.4 -o box.gro
+2026-12-03 20:47:08,072 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx solvate -cp box.gro -cs tip4p -o solvated.gro -p topol.top
+2026-12-03 20:47:08,196 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx grompp -f ions.mdp -c solvated.gro -p topol.top -o ions.tpr -maxwarn 1
+2026-12-03 20:47:08,236 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx select -s ions.tpr -select resname SOL -on sol.ndx
+2026-12-03 20:47:08,256 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx genion -s ions.tpr -n sol.ndx -o neutral.gro -p topol.top -pname NA -nname CL -neutral
+2026-12-03 20:47:08,282 INFO [squip.pipeline] System prepared: 50 solute molecules, 19972 atoms, seed 20261203
+2026-12-03 20:47:08,283 INFO [squip.pipeline] [2/7] energy_minimize -> /home/piotr/projects/SQUIP/running/runs/slice1ns/02_energy_minimize
+2026-12-03 20:47:08,283 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx grompp -f em.mdp -c /home/piotr/projects/SQUIP/running/runs/slice1ns/01_prepare_system/neutral.gro -p /home/piotr/projects/SQUIP/running/runs/slice1ns/01_prepare_system/topol.top -o em.tpr -maxwarn 0
+2026-12-03 20:47:08,321 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx mdrun -v -deffnm /home/piotr/projects/SQUIP/running/runs/slice1ns/02_energy_minimize/em -ntmpi 1 -ntomp 12
+2026-12-03 20:47:10,699 INFO [squip.pipeline] Energy minimisation converged
+2026-12-03 20:47:10,699 INFO [squip.pipeline] [3/7] nvt_equilibrate -> /home/piotr/projects/SQUIP/running/runs/slice1ns/03_nvt_equilibrate
+2026-12-03 20:47:10,700 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx grompp -f nvt.mdp -c /home/piotr/projects/SQUIP/running/runs/slice1ns/02_energy_minimize/em.gro -p /home/piotr/projects/SQUIP/running/runs/slice1ns/01_prepare_system/topol.top -o nvt.tpr -maxwarn 0
+2026-12-03 20:47:10,750 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx mdrun -v -deffnm /home/piotr/projects/SQUIP/running/runs/slice1ns/03_nvt_equilibrate/nvt -ntmpi 1 -ntomp 12
+2026-12-03 20:48:35,463 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx energy -f /home/piotr/projects/SQUIP/running/runs/slice1ns/03_nvt_equilibrate/nvt.edr -o /home/piotr/projects/SQUIP/running/runs/slice1ns/03_nvt_equilibrate/temperature.xvg -b 50
+2026-12-03 20:48:35,477 INFO [squip.pipeline] NVT mean T (last 50 ps): 299.76 K (target 300.0 K)
+2026-12-03 20:48:35,478 INFO [squip.pipeline] [4/7] npt_equilibrate -> /home/piotr/projects/SQUIP/running/runs/slice1ns/04_npt_equilibrate
+2026-12-03 20:48:35,726 WARNING [MDAnalysis.coordinates.AMBER] netCDF4 is not available. Writing AMBER ncdf files will be slow.
+2026-12-03 20:48:35,807 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx grompp -f npt.mdp -c /home/piotr/projects/SQUIP/running/runs/slice1ns/03_nvt_equilibrate/nvt.gro -t /home/piotr/projects/SQUIP/running/runs/slice1ns/03_nvt_equilibrate/nvt.cpt -p /home/piotr/projects/SQUIP/running/runs/slice1ns/01_prepare_system/topol.top -o npt.tpr -maxwarn 0
+2026-12-03 20:48:35,866 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx mdrun -v -deffnm /home/piotr/projects/SQUIP/running/runs/slice1ns/04_npt_equilibrate/npt -ntmpi 1 -ntomp 12
+2026-12-03 20:51:23,755 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx energy -f /home/piotr/projects/SQUIP/running/runs/slice1ns/04_npt_equilibrate/npt.edr -o /home/piotr/projects/SQUIP/running/runs/slice1ns/04_npt_equilibrate/density.xvg -b 100
+2026-12-03 20:51:23,770 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx energy -f /home/piotr/projects/SQUIP/running/runs/slice1ns/04_npt_equilibrate/npt.edr -o /home/piotr/projects/SQUIP/running/runs/slice1ns/04_npt_equilibrate/pressure.xvg -b 100
+2026-12-03 20:51:23,785 INFO [squip.pipeline] NPT mean density (last 100 ps): 1020.3 kg/m^3, mean P: -12.5 bar
+2026-12-03 20:51:23,786 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-03 20:51:23,786 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-03 20:51:23,786 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-03 20:51:23,786 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-03 20:51:23,786 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-03 20:51:23,786 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 19972
+2026-12-03 20:51:23,786 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-03 20:51:23,786 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-03 20:51:23,786 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-03 20:51:23,830 INFO [MDAnalysis.core.universe] The attribute(s) types, masses have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-03 20:51:23,830 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-03 20:51:23,830 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+2026-12-03 20:51:23,874 INFO [squip.pipeline] Mean NPT box (2nd half): ['5.3071', '5.3071', '5.3071'] nm
+2026-12-03 20:51:23,874 INFO [squip.pipeline] [5/7] production_md -> /home/piotr/projects/SQUIP/running/runs/slice1ns/05_production_md
+2026-12-03 20:51:23,875 INFO [squip.pipeline] Production plan: 1.0 ns NVT, 500000 steps, frame every 100 fs -> 0.72 GB (single trajectory)
+2026-12-03 20:51:23,875 INFO [squip.pipeline] Disk check: 191.8 GB free, need 0.7 GB (+5.0 GB margin)
+2026-12-03 20:51:23,968 INFO [MDAnalysis.core.universe] attribute types has been guessed successfully.
+2026-12-03 20:51:23,970 INFO [MDAnalysis.core.universe] attribute masses has been guessed successfully.
+2026-12-03 20:51:24,065 INFO [squip.pipeline] Scaled positions to mean box (factors ['1.00000', '1.00000', '1.00000'])
+2026-12-03 20:51:24,065 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx grompp -f reequil.mdp -c /home/piotr/projects/SQUIP/running/runs/slice1ns/05_production_md/scaled.gro -t /home/piotr/projects/SQUIP/running/runs/slice1ns/04_npt_equilibrate/npt.cpt -p /home/piotr/projects/SQUIP/running/runs/slice1ns/01_prepare_system/topol.top -o reequil.tpr -maxwarn 0
+2026-12-03 20:51:24,129 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx mdrun -v -deffnm /home/piotr/projects/SQUIP/running/runs/slice1ns/05_production_md/reequil -ntmpi 1 -ntomp 12
+2026-12-03 20:51:41,594 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx grompp -f prod.mdp -c /home/piotr/projects/SQUIP/running/runs/slice1ns/05_production_md/reequil.gro -t /home/piotr/projects/SQUIP/running/runs/slice1ns/05_production_md/reequil.cpt -p /home/piotr/projects/SQUIP/running/runs/slice1ns/01_prepare_system/topol.top -o prod.tpr -maxwarn 0
+2026-12-03 20:51:41,650 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx mdrun -v -deffnm /home/piotr/projects/SQUIP/running/runs/slice1ns/05_production_md/prod -ntmpi 1 -ntomp 12
+2026-12-03 21:05:46,416 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-03 21:05:46,416 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-03 21:05:46,416 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-03 21:05:46,416 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-03 21:05:46,416 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-03 21:05:46,416 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 19972
+2026-12-03 21:05:46,416 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-03 21:05:46,416 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-03 21:05:46,416 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-03 21:05:46,472 INFO [MDAnalysis.core.universe] The attribute(s) types, masses have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-03 21:05:46,472 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-03 21:05:46,472 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+2026-12-03 21:05:46,473 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx energy -f /home/piotr/projects/SQUIP/running/runs/slice1ns/05_production_md/prod.edr -o /home/piotr/projects/SQUIP/running/runs/slice1ns/05_production_md/temperature.xvg -b 500.0
+2026-12-03 21:05:46,493 INFO [squip.pipeline] Production: 10001 frames, mean T (2nd half) 300.31 K
+2026-12-03 21:05:46,493 INFO [squip.pipeline] Production complete: /home/piotr/projects/SQUIP/running/runs/slice1ns/05_production_md/prod.xtc (0.68 GB)
+2026-12-03 21:05:46,493 INFO [squip.pipeline] [6/7] compute_sqw -> /home/piotr/projects/SQUIP/running/runs/slice1ns/06_compute_sqw
+2026-12-03 21:05:47,155 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-03 21:05:47,155 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-03 21:05:47,155 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-03 21:05:47,155 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-03 21:05:47,155 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-03 21:05:47,155 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 19972
+2026-12-03 21:05:47,155 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-03 21:05:47,155 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-03 21:05:47,155 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-03 21:05:47,202 INFO [MDAnalysis.core.universe] The attribute(s) types, masses have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-03 21:05:47,203 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-03 21:05:47,203 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+2026-12-03 21:05:47,281 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-03 21:05:47,282 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-03 21:05:47,282 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-03 21:05:47,282 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-03 21:05:47,282 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-03 21:05:47,282 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 19972
+2026-12-03 21:05:47,282 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-03 21:05:47,282 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-03 21:05:47,282 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-03 21:05:47,324 INFO [MDAnalysis.core.universe] The attribute(s) types, masses have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-03 21:05:47,325 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-03 21:05:47,325 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+2026-12-03 21:05:47,329 INFO [squip.pipeline] Dynasor: 10001 frames, dt=100 fs, window=600 (60 ps), step=600, q<=2.5, <=500 q-points; F_incoh(q,0) expected 0.7563
+2026-12-03 21:05:47,362 INFO [compute_sqw]   Generated 461 q-points (q_max=2.5 rad/Angstrom)
+2026-12-03 21:05:47,362 INFO [compute_sqw]   Computing S(q,w) with:
+2026-12-03 21:05:47,362 INFO [compute_sqw]     dt = 100.000 fs
+2026-12-03 21:05:47,363 INFO [compute_sqw]     window_size = 600 frames = 60.0 ps
+2026-12-03 21:05:47,363 INFO [compute_sqw]     window_step = 600 frames = 60.0 ps
+2026-12-03 21:05:47,363 INFO [compute_sqw]     Frequency resolution: 0.0689 meV
+2026-12-03 21:05:47,363 INFO [compute_sqw]     Nyquist frequency: 20.7 meV
+2026-12-03 21:10:28,714 INFO [compute_sqw]   Complete: glycine_amber99sb_tip4pew_300K
+2026-12-03 21:10:28,719 INFO [squip.pipeline] [7/7] analyze_results -> /home/piotr/projects/SQUIP/running/runs/slice1ns/07_analyze_results
+2026-12-03 21:10:29,001 INFO [squip.pipeline] Check f_incoh_t0_matches_norm: PASS
+2026-12-03 21:10:29,001 INFO [squip.pipeline] Check q_range_covers_qens: PASS
+2026-12-03 21:10:29,001 INFO [squip.pipeline] Check sqw_coh_mostly_non_negative: FAIL
+2026-12-03 21:10:29,001 INFO [squip.pipeline] Check sqw_incoh_mostly_non_negative: PASS
+2026-12-03 21:10:29,683 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx select -s /home/piotr/projects/SQUIP/running/runs/slice1ns/05_production_md/prod.tpr -select name OW not resname SOL -on /home/piotr/projects/SQUIP/running/runs/slice1ns/07_analyze_results/msd.ndx
+2026-12-03 21:10:29,703 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx msd -s /home/piotr/projects/SQUIP/running/runs/slice1ns/05_production_md/prod.tpr -f /home/piotr/projects/SQUIP/running/runs/slice1ns/05_production_md/prod.xtc -n /home/piotr/projects/SQUIP/running/runs/slice1ns/07_analyze_results/msd.ndx -o /home/piotr/projects/SQUIP/running/runs/slice1ns/07_analyze_results/msd.xvg -tu fs -b 100000 -dt 100 -trestart 100
+2026-12-03 21:10:29,805 WARNING [squip.pipeline] MSD cross-check skipped: gmx failed (rc=1): gmx msd -s /home/piotr/projects/SQUIP/running/runs/slice1ns/05_production_md/prod.tpr -f /home/piotr/projects/SQUIP/running/runs/slice1ns/05_production_md/prod.xtc -n /home/piotr/projects/SQUIP/running/runs/slice1ns/07_analyze_results/msd.ndx -o /home/piotr/projects/SQUIP/running/runs/slice1ns/07_analyze_results/msd.xvg -tu fs -b 100000 -dt 100 -trestart 100
+--- output tail ---
+                       :-) GROMACS - gmx msd, 2024.4 (-:
+
+Executable:   /opt/gromacs/bin/gmx
+Data prefix:  /opt/gromacs
+Working dir:  /home/piotr/projects/SQUIP/running/runs/slice1ns/07_analyze_results
+Command line:
+  gmx msd -s /home/piotr/projects/SQUIP/running/runs/slice1ns/05_production_md/prod.tpr -f /home/piotr/projects/SQUIP/running/runs/slice1ns/05_production_md/prod.xtc -n /home/piotr/projects/SQUIP/running/runs/slice1ns/07_analyze_results/msd.ndx -o /home/piotr/projects/SQUIP/running/runs/slice1ns/07_analyze_results/msd.xvg -tu fs -b 100000 -dt 100 -trestart 100
+
+Reading file /home/piotr/projects/SQUIP/running/runs/slice1ns/05_production_md/prod.tpr, VERSION 2024.4 (single precision)
+Reading file /home/piotr/projects/SQUIP/running/runs/slice1ns/05_production_md/prod.tpr, VERSION 2024.4 (single precision)
+
+Reading frame       0 time    0.000   
+Reading frame       0 time 100000.000   
+Reading frame       1 time 100100.000   
+-------------------------------------------------------
+Program:     gmx msd, version 2024.4
+Source file: src/gromacs/trajectoryanalysis/modules/msd.cpp (line 683)
+Function:    virtual void gmx::analysismodules::Msd::analyzeFrame(int, const t_trxframe&, t_pbc*, gmx::TrajectoryAnalysisModuleData*)
+
+Inconsistency in user input:
+-trestart (default 10 ps) must be divisible by -dt for useful results.
+
+For more information and tips for troubleshooting, please check the GROMACS
+website at https://manual.gromacs.org/current/user-guide/run-time-errors.html
+-------------------------------------------------------
+
+2026-12-03 21:10:29,806 INFO [squip.pipeline] Results written to /home/piotr/projects/SQUIP/running/runs/slice1ns/07_analyze_results/results.json
+2026-12-03 21:10:29,806 INFO [squip.pipeline] D_total = 2.286e-05 (+-2.0e-07) cm^2/s ; D_H = 2.349e-05 cm^2/s
+2026-12-03 21:10:29,806 INFO [squip.pipeline] DONE. D_total = 2.286e-05 cm^2/s, D_H = 2.349e-05 cm^2/s. Results: /home/piotr/projects/SQUIP/running/runs/slice1ns/07_analyze_results/results.json
+2026-12-03 21:12:29,259 INFO [squip.pipeline] [1/7] prepare_system: cached, skipping
+2026-12-03 21:12:29,259 INFO [squip.pipeline] [2/7] energy_minimize: cached, skipping
+2026-12-03 21:12:29,259 INFO [squip.pipeline] [3/7] nvt_equilibrate: cached, skipping
+2026-12-03 21:12:29,259 INFO [squip.pipeline] [4/7] npt_equilibrate: cached, skipping
+2026-12-03 21:12:29,259 INFO [squip.pipeline] [5/7] production_md: cached, skipping
+2026-12-03 21:12:29,259 INFO [squip.pipeline] [6/7] compute_sqw: cached, skipping
+2026-12-03 21:12:29,259 INFO [squip.pipeline] [7/7] analyze_results -> /home/piotr/projects/SQUIP/running/runs/slice1ns/07_analyze_results
+2026-12-03 21:12:29,713 INFO [squip.pipeline] Check f_incoh_t0_matches_norm: PASS
+2026-12-03 21:12:29,713 INFO [squip.pipeline] Check q_range_covers_qens: PASS
+2026-12-03 21:12:29,713 INFO [squip.pipeline] Check sqw_coh_mostly_non_negative: FAIL
+2026-12-03 21:12:29,713 INFO [squip.pipeline] Check sqw_incoh_mostly_non_negative: PASS
+2026-12-03 21:12:30,475 WARNING [MDAnalysis.coordinates.AMBER] netCDF4 is not available. Writing AMBER ncdf files will be slow.
+2026-12-03 21:12:30,560 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-03 21:12:30,560 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-03 21:12:30,560 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-03 21:12:30,560 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-03 21:12:30,560 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-03 21:12:30,561 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 19972
+2026-12-03 21:12:30,561 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-03 21:12:30,561 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-03 21:12:30,561 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-03 21:12:30,606 INFO [MDAnalysis.core.universe] The attribute(s) types, masses have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-03 21:12:30,606 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-03 21:12:30,607 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+2026-12-03 21:12:41,471 INFO [squip.pipeline] MSD cross-check (water O): D = 2.387e-05 cm^2/s
+2026-12-03 21:12:41,472 INFO [squip.pipeline] Results written to /home/piotr/projects/SQUIP/running/runs/slice1ns/07_analyze_results/results.json
+2026-12-03 21:12:41,472 INFO [squip.pipeline] D_total = 2.286e-05 (+-2.0e-07) cm^2/s ; D_H = 2.349e-05 cm^2/s
+2026-12-03 21:12:41,472 INFO [squip.pipeline] DONE. D_total = 2.286e-05 cm^2/s, D_H = 2.349e-05 cm^2/s. Results: /home/piotr/projects/SQUIP/running/runs/slice1ns/07_analyze_results/results.json
+2026-12-03 21:18:54,745 INFO [squip.pipeline] [1/7] prepare_system: cached, skipping
+2026-12-03 21:18:54,746 INFO [squip.pipeline] [2/7] energy_minimize: cached, skipping
+2026-12-03 21:18:54,746 INFO [squip.pipeline] [3/7] nvt_equilibrate: cached, skipping
+2026-12-03 21:18:54,746 INFO [squip.pipeline] [4/7] npt_equilibrate: cached, skipping
+2026-12-03 21:18:54,746 INFO [squip.pipeline] [5/7] production_md: cached, skipping
+2026-12-03 21:18:54,746 INFO [squip.pipeline] [6/7] compute_sqw -> /home/piotr/projects/SQUIP/running/runs/slice1ns/06_compute_sqw
+2026-12-03 21:18:55,002 WARNING [MDAnalysis.coordinates.AMBER] netCDF4 is not available. Writing AMBER ncdf files will be slow.
+2026-12-03 21:18:55,735 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-03 21:18:55,736 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-03 21:18:55,736 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-03 21:18:55,736 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-03 21:18:55,736 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-03 21:18:55,736 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 19972
+2026-12-03 21:18:55,736 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-03 21:18:55,736 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-03 21:18:55,736 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-03 21:18:55,780 INFO [MDAnalysis.core.universe] The attribute(s) masses, types have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-03 21:18:55,781 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-03 21:18:55,781 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+2026-12-03 21:18:55,785 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-03 21:18:55,785 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-03 21:18:55,785 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-03 21:18:55,785 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-03 21:18:55,785 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-03 21:18:55,785 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 19972
+2026-12-03 21:18:55,785 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-03 21:18:55,785 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-03 21:18:55,785 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-03 21:18:55,879 INFO [MDAnalysis.core.universe] The attribute(s) masses, types have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-03 21:18:55,880 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-03 21:18:55,880 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+2026-12-03 21:18:55,884 INFO [squip.pipeline] Dynasor: 10001 frames, dt=100 fs, window=600 (60 ps), step=600, q<=2.5, <=500 q-points; F_incoh(q,0) expected 0.0250
+2026-12-03 21:18:55,918 INFO [compute_sqw]   Generated 461 q-points (q_max=2.5 rad/Angstrom)
+2026-12-03 21:18:55,918 INFO [compute_sqw]   Computing S(q,w) with:
+2026-12-03 21:18:55,918 INFO [compute_sqw]     dt = 100.000 fs
+2026-12-03 21:18:55,918 INFO [compute_sqw]     window_size = 600 frames = 60.0 ps
+2026-12-03 21:18:55,918 INFO [compute_sqw]     window_step = 600 frames = 60.0 ps
+2026-12-03 21:18:55,918 INFO [compute_sqw]     Frequency resolution: 0.0689 meV
+2026-12-03 21:18:55,918 INFO [compute_sqw]     Nyquist frequency: 20.7 meV
+2026-12-03 21:19:24,184 INFO [compute_sqw]   Complete: glycine_amber99sb_tip4pew_300K_solute
+2026-12-03 21:19:24,192 INFO [squip.pipeline] [7/7] analyze_results -> /home/piotr/projects/SQUIP/running/runs/slice1ns/07_analyze_results
+2026-12-03 21:19:24,413 INFO [squip.pipeline] Check f_incoh_t0_matches_norm: PASS
+2026-12-03 21:19:24,413 INFO [squip.pipeline] Check q_range_covers_qens: PASS
+2026-12-03 21:19:24,413 INFO [squip.pipeline] Check sqw_coh_mostly_non_negative: FAIL
+2026-12-03 21:19:24,413 INFO [squip.pipeline] Check sqw_incoh_mostly_non_negative: PASS
+2026-12-03 21:19:25,317 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-03 21:19:25,317 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-03 21:19:25,317 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-03 21:19:25,317 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-03 21:19:25,317 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-03 21:19:25,317 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 19972
+2026-12-03 21:19:25,317 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-03 21:19:25,317 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-03 21:19:25,317 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-03 21:19:25,360 INFO [MDAnalysis.core.universe] The attribute(s) masses, types have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-03 21:19:25,361 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-03 21:19:25,361 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+2026-12-03 21:19:36,307 INFO [squip.pipeline] MSD cross-check (water O): D = 2.387e-05 cm^2/s
+2026-12-03 21:19:36,308 INFO [squip.pipeline] Results written to /home/piotr/projects/SQUIP/running/runs/slice1ns/07_analyze_results/results.json
+2026-12-03 21:19:36,308 INFO [squip.pipeline] D_total = 1.185e-05 (+-1.9e-07) cm^2/s ; D_H = 1.427e-05 cm^2/s
+2026-12-03 21:19:36,308 INFO [squip.pipeline] DONE. D_total = 1.185e-05 cm^2/s, D_H = 1.427e-05 cm^2/s. Results: /home/piotr/projects/SQUIP/running/runs/slice1ns/07_analyze_results/results.json
+2026-12-03 21:47:53,203 INFO [squip.pipeline] [1/7] prepare_system -> /home/piotr/projects/SQUIP/running/runs/slice1ns/01_prepare_system
+2026-12-03 21:47:53,207 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx pdb2gmx -f /home/piotr/projects/SQUIP/inputs/structures/glycine_zw_amber.pdb -o peptide.gro -p topol.top -ff amber99sb-ildn -water select -ignh
+2026-12-03 21:47:53,243 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx insert-molecules -ci peptide.gro -nmol 50 -seed 20261203 -box 5.4 5.4 5.4 -o box.gro
+2026-12-03 21:47:53,258 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx solvate -cp box.gro -cs tip4p -o solvated.gro -p topol.top
+2026-12-03 21:47:53,382 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx grompp -f ions.mdp -c solvated.gro -p topol.top -o ions.tpr -maxwarn 1
+2026-12-03 21:47:53,423 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx select -s ions.tpr -select resname SOL -on sol.ndx
+2026-12-03 21:47:53,443 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx genion -s ions.tpr -n sol.ndx -o neutral.gro -p topol.top -pname NA -nname CL -neutral
+2026-12-03 21:47:53,471 INFO [squip.pipeline] System prepared: 50 solute molecules, 19972 atoms, seed 20261203
+2026-12-03 21:47:53,471 INFO [squip.pipeline] [2/7] energy_minimize -> /home/piotr/projects/SQUIP/running/runs/slice1ns/02_energy_minimize
+2026-12-03 21:47:53,472 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx grompp -f em.mdp -c /home/piotr/projects/SQUIP/running/runs/slice1ns/01_prepare_system/neutral.gro -p /home/piotr/projects/SQUIP/running/runs/slice1ns/01_prepare_system/topol.top -o em.tpr -maxwarn 0
+2026-12-03 21:47:53,513 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx mdrun -v -deffnm /home/piotr/projects/SQUIP/running/runs/slice1ns/02_energy_minimize/em -ntmpi 1 -ntomp 12
+2026-12-03 21:47:55,887 INFO [squip.pipeline] Energy minimisation converged
+2026-12-03 21:47:55,888 INFO [squip.pipeline] [3/7] nvt_equilibrate -> /home/piotr/projects/SQUIP/running/runs/slice1ns/03_nvt_equilibrate
+2026-12-03 21:47:55,888 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx grompp -f nvt.mdp -c /home/piotr/projects/SQUIP/running/runs/slice1ns/02_energy_minimize/em.gro -p /home/piotr/projects/SQUIP/running/runs/slice1ns/01_prepare_system/topol.top -o nvt.tpr -maxwarn 0
+2026-12-03 21:47:55,934 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx mdrun -v -deffnm /home/piotr/projects/SQUIP/running/runs/slice1ns/03_nvt_equilibrate/nvt -ntmpi 1 -ntomp 12
+2026-12-03 21:49:21,789 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx energy -f /home/piotr/projects/SQUIP/running/runs/slice1ns/03_nvt_equilibrate/nvt.edr -o /home/piotr/projects/SQUIP/running/runs/slice1ns/03_nvt_equilibrate/temperature.xvg -b 50
+2026-12-03 21:49:21,803 INFO [squip.pipeline] NVT mean T (last 50 ps): 300.09 K (target 300.0 K)
+2026-12-03 21:49:21,804 INFO [squip.pipeline] [4/7] npt_equilibrate -> /home/piotr/projects/SQUIP/running/runs/slice1ns/04_npt_equilibrate
+2026-12-03 21:49:22,055 WARNING [MDAnalysis.coordinates.AMBER] netCDF4 is not available. Writing AMBER ncdf files will be slow.
+2026-12-03 21:49:22,136 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx grompp -f npt.mdp -c /home/piotr/projects/SQUIP/running/runs/slice1ns/03_nvt_equilibrate/nvt.gro -t /home/piotr/projects/SQUIP/running/runs/slice1ns/03_nvt_equilibrate/nvt.cpt -p /home/piotr/projects/SQUIP/running/runs/slice1ns/01_prepare_system/topol.top -o npt.tpr -maxwarn 0
+2026-12-03 21:49:22,194 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx mdrun -v -deffnm /home/piotr/projects/SQUIP/running/runs/slice1ns/04_npt_equilibrate/npt -ntmpi 1 -ntomp 12
+2026-12-03 21:52:11,001 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx energy -f /home/piotr/projects/SQUIP/running/runs/slice1ns/04_npt_equilibrate/npt.edr -o /home/piotr/projects/SQUIP/running/runs/slice1ns/04_npt_equilibrate/density.xvg -b 100
+2026-12-03 21:52:11,015 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx energy -f /home/piotr/projects/SQUIP/running/runs/slice1ns/04_npt_equilibrate/npt.edr -o /home/piotr/projects/SQUIP/running/runs/slice1ns/04_npt_equilibrate/pressure.xvg -b 100
+2026-12-03 21:52:11,029 INFO [squip.pipeline] NPT mean density (last 100 ps): 1021.3 kg/m^3, mean P: -6.3 bar
+2026-12-03 21:52:11,031 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-03 21:52:11,031 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-03 21:52:11,031 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-03 21:52:11,031 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-03 21:52:11,031 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-03 21:52:11,031 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 19972
+2026-12-03 21:52:11,031 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-03 21:52:11,031 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-03 21:52:11,031 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-03 21:52:11,078 INFO [MDAnalysis.core.universe] The attribute(s) types, masses have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-03 21:52:11,079 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-03 21:52:11,079 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+2026-12-03 21:52:11,124 INFO [squip.pipeline] Mean NPT box (2nd half): ['5.2969', '5.2969', '5.2969'] nm
+2026-12-03 21:52:11,124 INFO [squip.pipeline] [5/7] production_md -> /home/piotr/projects/SQUIP/running/runs/slice1ns/05_production_md
+2026-12-03 21:52:11,124 INFO [squip.pipeline] Production plan: 1.0 ns NVT, 500000 steps, frame every 100 fs -> 0.72 GB (single trajectory)
+2026-12-03 21:52:11,124 INFO [squip.pipeline] Disk check: 190.7 GB free, need 0.7 GB (+5.0 GB margin)
+2026-12-03 21:52:11,124 INFO [squip.pipeline] Found prod.cpt — continuing production with -cpi
+2026-12-03 21:52:11,124 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx mdrun -v -deffnm /home/piotr/projects/SQUIP/running/runs/slice1ns/05_production_md/prod -ntmpi 1 -ntomp 12 -cpi /home/piotr/projects/SQUIP/running/runs/slice1ns/05_production_md/prod.cpt
+2026-12-03 21:52:11,828 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-03 21:52:11,828 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-03 21:52:11,828 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-03 21:52:11,828 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-03 21:52:11,828 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-03 21:52:11,828 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 19972
+2026-12-03 21:52:11,828 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-03 21:52:11,828 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-03 21:52:11,828 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-03 21:52:11,884 INFO [MDAnalysis.core.universe] The attribute(s) types, masses have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-03 21:52:11,885 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-03 21:52:11,885 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+2026-12-03 21:52:11,885 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx energy -f /home/piotr/projects/SQUIP/running/runs/slice1ns/05_production_md/prod.edr -o /home/piotr/projects/SQUIP/running/runs/slice1ns/05_production_md/temperature.xvg -b 500.0
+2026-12-03 21:52:11,905 INFO [squip.pipeline] Production: 10001 frames, mean T (2nd half) 300.31 K
+2026-12-03 21:52:11,905 INFO [squip.pipeline] Production complete: /home/piotr/projects/SQUIP/running/runs/slice1ns/05_production_md/prod.xtc (0.68 GB)
+2026-12-03 21:52:11,905 INFO [squip.pipeline] [6/7] compute_sqw -> /home/piotr/projects/SQUIP/running/runs/slice1ns/06_compute_sqw
+2026-12-03 21:52:12,587 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-03 21:52:12,587 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-03 21:52:12,587 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-03 21:52:12,588 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-03 21:52:12,588 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-03 21:52:12,588 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 19972
+2026-12-03 21:52:12,588 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-03 21:52:12,588 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-03 21:52:12,588 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-03 21:52:12,630 INFO [MDAnalysis.core.universe] The attribute(s) types, masses have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-03 21:52:12,631 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-03 21:52:12,631 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+2026-12-03 21:52:12,710 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-03 21:52:12,710 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-03 21:52:12,710 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-03 21:52:12,710 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-03 21:52:12,710 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-03 21:52:12,710 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 19972
+2026-12-03 21:52:12,710 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-03 21:52:12,710 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-03 21:52:12,710 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-03 21:52:12,752 INFO [MDAnalysis.core.universe] The attribute(s) types, masses have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-03 21:52:12,752 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-03 21:52:12,752 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+2026-12-03 21:52:12,756 INFO [squip.pipeline] Dynasor: 10001 frames, dt=100 fs, window=600 (60 ps), step=600, q<=2.5, <=500 q-points; F_incoh(q,0) expected 0.7563
+2026-12-03 21:52:12,790 INFO [compute_sqw]   Generated 461 q-points (q_max=2.5 rad/Angstrom)
+2026-12-03 21:52:12,790 INFO [compute_sqw]   Computing S(q,w) with:
+2026-12-03 21:52:12,790 INFO [compute_sqw]     dt = 100.000 fs
+2026-12-03 21:52:12,790 INFO [compute_sqw]     window_size = 600 frames = 60.0 ps
+2026-12-03 21:52:12,790 INFO [compute_sqw]     window_step = 600 frames = 60.0 ps
+2026-12-03 21:52:12,790 INFO [compute_sqw]     Frequency resolution: 0.0689 meV
+2026-12-03 21:52:12,790 INFO [compute_sqw]     Nyquist frequency: 20.7 meV
+2026-12-03 21:56:54,343 INFO [compute_sqw]   Complete: glycine_amber99sb_tip4pew_300K
+2026-12-03 21:56:54,347 INFO [squip.pipeline] [7/7] analyze_results -> /home/piotr/projects/SQUIP/running/runs/slice1ns/07_analyze_results
+2026-12-03 21:56:54,629 INFO [squip.pipeline] Check f_incoh_t0_matches_norm: PASS
+2026-12-03 21:56:54,629 INFO [squip.pipeline] Check q_range_covers_qens: PASS
+2026-12-03 21:56:54,629 INFO [squip.pipeline] Check sqw_coh_mostly_non_negative: FAIL
+2026-12-03 21:56:54,629 INFO [squip.pipeline] Check sqw_incoh_mostly_non_negative: PASS
+2026-12-03 21:56:55,308 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-03 21:56:55,308 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-03 21:56:55,308 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-03 21:56:55,308 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-03 21:56:55,308 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-03 21:56:55,308 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 19972
+2026-12-03 21:56:55,308 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-03 21:56:55,308 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-03 21:56:55,308 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-03 21:56:55,350 INFO [MDAnalysis.core.universe] The attribute(s) types, masses have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-03 21:56:55,350 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-03 21:56:55,351 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+2026-12-03 21:57:06,044 INFO [squip.pipeline] MSD cross-check (water O): D = 2.387e-05 cm^2/s
+2026-12-03 21:57:06,045 INFO [squip.pipeline] Results written to /home/piotr/projects/SQUIP/running/runs/slice1ns/07_analyze_results/results.json
+2026-12-03 21:57:06,045 INFO [squip.pipeline] D_total = 2.286e-05 (+-2.0e-07) cm^2/s ; D_H = 2.349e-05 cm^2/s
+2026-12-03 21:57:06,045 INFO [squip.pipeline] DONE. D_total = 2.286e-05 cm^2/s, D_H = 2.349e-05 cm^2/s. Results: /home/piotr/projects/SQUIP/running/runs/slice1ns/07_analyze_results/results.json
+2026-12-03 21:58:25,807 INFO [squip.pipeline] [1/7] prepare_system -> /home/piotr/projects/SQUIP/running/runs/slice1ns/01_prepare_system
+2026-12-03 21:58:25,810 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx pdb2gmx -f /home/piotr/projects/SQUIP/inputs/structures/glycine_zw_amber.pdb -o peptide.gro -p topol.top -ff amber99sb-ildn -water select -ignh
+2026-12-03 21:58:25,833 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx insert-molecules -ci peptide.gro -nmol 50 -seed 20261203 -box 5.4 5.4 5.4 -o box.gro
+2026-12-03 21:58:25,848 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx solvate -cp box.gro -cs tip4p -o solvated.gro -p topol.top
+2026-12-03 21:58:25,976 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx grompp -f ions.mdp -c solvated.gro -p topol.top -o ions.tpr -maxwarn 1
+2026-12-03 21:58:26,021 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx select -s ions.tpr -select resname SOL -on sol.ndx
+2026-12-03 21:58:26,049 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx genion -s ions.tpr -n sol.ndx -o neutral.gro -p topol.top -pname NA -nname CL -neutral
+2026-12-03 21:58:26,078 INFO [squip.pipeline] System prepared: 50 solute molecules, 19972 atoms, seed 20261203
+2026-12-03 21:58:26,079 INFO [squip.pipeline] [2/7] energy_minimize -> /home/piotr/projects/SQUIP/running/runs/slice1ns/02_energy_minimize
+2026-12-03 21:58:26,079 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx grompp -f em.mdp -c /home/piotr/projects/SQUIP/running/runs/slice1ns/01_prepare_system/neutral.gro -p /home/piotr/projects/SQUIP/running/runs/slice1ns/01_prepare_system/topol.top -o em.tpr -maxwarn 0
+2026-12-03 21:58:26,120 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx mdrun -v -deffnm /home/piotr/projects/SQUIP/running/runs/slice1ns/02_energy_minimize/em -ntmpi 1 -ntomp 12
+2026-12-03 21:58:28,524 INFO [squip.pipeline] Energy minimisation converged
+2026-12-03 21:58:28,524 INFO [squip.pipeline] [3/7] nvt_equilibrate -> /home/piotr/projects/SQUIP/running/runs/slice1ns/03_nvt_equilibrate
+2026-12-03 21:58:28,524 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx grompp -f nvt.mdp -c /home/piotr/projects/SQUIP/running/runs/slice1ns/02_energy_minimize/em.gro -p /home/piotr/projects/SQUIP/running/runs/slice1ns/01_prepare_system/topol.top -o nvt.tpr -maxwarn 0
+2026-12-03 21:58:28,570 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx mdrun -v -deffnm /home/piotr/projects/SQUIP/running/runs/slice1ns/03_nvt_equilibrate/nvt -ntmpi 1 -ntomp 12
+2026-12-03 22:00:01,107 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx energy -f /home/piotr/projects/SQUIP/running/runs/slice1ns/03_nvt_equilibrate/nvt.edr -o /home/piotr/projects/SQUIP/running/runs/slice1ns/03_nvt_equilibrate/temperature.xvg -b 50
+2026-12-03 22:00:01,121 INFO [squip.pipeline] NVT mean T (last 50 ps): 300.18 K (target 300.0 K)
+2026-12-03 22:00:01,121 INFO [squip.pipeline] [4/7] npt_equilibrate -> /home/piotr/projects/SQUIP/running/runs/slice1ns/04_npt_equilibrate
+2026-12-03 22:00:01,382 WARNING [MDAnalysis.coordinates.AMBER] netCDF4 is not available. Writing AMBER ncdf files will be slow.
+2026-12-03 22:00:01,470 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx grompp -f npt.mdp -c /home/piotr/projects/SQUIP/running/runs/slice1ns/03_nvt_equilibrate/nvt.gro -t /home/piotr/projects/SQUIP/running/runs/slice1ns/03_nvt_equilibrate/nvt.cpt -p /home/piotr/projects/SQUIP/running/runs/slice1ns/01_prepare_system/topol.top -o npt.tpr -maxwarn 0
+2026-12-03 22:00:01,531 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx mdrun -v -deffnm /home/piotr/projects/SQUIP/running/runs/slice1ns/04_npt_equilibrate/npt -ntmpi 1 -ntomp 12
+2026-12-03 22:02:50,178 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx energy -f /home/piotr/projects/SQUIP/running/runs/slice1ns/04_npt_equilibrate/npt.edr -o /home/piotr/projects/SQUIP/running/runs/slice1ns/04_npt_equilibrate/density.xvg -b 100
+2026-12-03 22:02:50,192 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx energy -f /home/piotr/projects/SQUIP/running/runs/slice1ns/04_npt_equilibrate/npt.edr -o /home/piotr/projects/SQUIP/running/runs/slice1ns/04_npt_equilibrate/pressure.xvg -b 100
+2026-12-03 22:02:50,207 INFO [squip.pipeline] NPT mean density (last 100 ps): 1021.9 kg/m^3, mean P: 19.1 bar
+2026-12-03 22:02:50,208 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-03 22:02:50,208 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-03 22:02:50,209 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-03 22:02:50,209 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-03 22:02:50,209 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-03 22:02:50,209 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 19972
+2026-12-03 22:02:50,209 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-03 22:02:50,209 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-03 22:02:50,209 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-03 22:02:50,256 INFO [MDAnalysis.core.universe] The attribute(s) masses, types have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-03 22:02:50,257 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-03 22:02:50,257 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+2026-12-03 22:02:50,301 INFO [squip.pipeline] Mean NPT box (2nd half): ['5.2976', '5.2976', '5.2976'] nm
+2026-12-03 22:02:50,301 INFO [squip.pipeline] [5/7] production_md -> /home/piotr/projects/SQUIP/running/runs/slice1ns/05_production_md
+2026-12-03 22:02:50,301 INFO [squip.pipeline] Production plan: 1.0 ns NVT, 500000 steps, frame every 100 fs -> 0.72 GB (single trajectory)
+2026-12-03 22:02:50,301 INFO [squip.pipeline] Disk check: 190.7 GB free, need 0.7 GB (+5.0 GB margin)
+2026-12-03 22:02:50,302 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-03 22:02:50,302 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-03 22:02:50,302 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-03 22:02:50,302 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-03 22:02:50,302 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-03 22:02:50,302 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 19972
+2026-12-03 22:02:50,302 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-03 22:02:50,302 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-03 22:02:50,302 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-03 22:02:50,343 INFO [MDAnalysis.core.universe] The attribute(s) masses, types have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-03 22:02:50,344 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-03 22:02:50,344 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+2026-12-03 22:02:50,443 INFO [MDAnalysis.core.universe] attribute types has been guessed successfully.
+2026-12-03 22:02:50,445 INFO [MDAnalysis.core.universe] attribute masses has been guessed successfully.
+2026-12-03 22:02:50,539 INFO [squip.pipeline] Scaled positions to mean box (factors ['0.99994', '0.99994', '0.99994'])
+2026-12-03 22:02:50,539 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx grompp -f reequil.mdp -c /home/piotr/projects/SQUIP/running/runs/slice1ns/05_production_md/scaled.gro -t /home/piotr/projects/SQUIP/running/runs/slice1ns/04_npt_equilibrate/npt.cpt -p /home/piotr/projects/SQUIP/running/runs/slice1ns/01_prepare_system/topol.top -o reequil.tpr -maxwarn 0
+2026-12-03 22:02:50,592 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx mdrun -v -deffnm /home/piotr/projects/SQUIP/running/runs/slice1ns/05_production_md/reequil -ntmpi 1 -ntomp 12
+2026-12-03 22:03:08,086 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx grompp -f prod.mdp -c /home/piotr/projects/SQUIP/running/runs/slice1ns/05_production_md/reequil.gro -t /home/piotr/projects/SQUIP/running/runs/slice1ns/05_production_md/reequil.cpt -p /home/piotr/projects/SQUIP/running/runs/slice1ns/01_prepare_system/topol.top -o prod.tpr -maxwarn 0
+2026-12-03 22:03:08,144 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx mdrun -v -deffnm /home/piotr/projects/SQUIP/running/runs/slice1ns/05_production_md/prod -ntmpi 1 -ntomp 12
+2026-12-03 22:17:17,135 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-03 22:17:17,135 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-03 22:17:17,135 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-03 22:17:17,135 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-03 22:17:17,135 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-03 22:17:17,135 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 19972
+2026-12-03 22:17:17,135 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-03 22:17:17,135 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-03 22:17:17,135 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-03 22:17:17,193 INFO [MDAnalysis.core.universe] The attribute(s) masses, types have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-03 22:17:17,193 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-03 22:17:17,193 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+2026-12-03 22:17:17,194 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx energy -f /home/piotr/projects/SQUIP/running/runs/slice1ns/05_production_md/prod.edr -o /home/piotr/projects/SQUIP/running/runs/slice1ns/05_production_md/temperature.xvg -b 500.0
+2026-12-03 22:17:17,209 INFO [squip.pipeline] Production: 10001 frames, mean T (2nd half) 299.99 K
+2026-12-03 22:17:17,209 INFO [squip.pipeline] Production complete: /home/piotr/projects/SQUIP/running/runs/slice1ns/05_production_md/prod.xtc (0.68 GB)
+2026-12-03 22:17:17,210 INFO [squip.pipeline] [6/7] compute_sqw -> /home/piotr/projects/SQUIP/running/runs/slice1ns/06_compute_sqw
+2026-12-03 22:17:17,978 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-03 22:17:17,978 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-03 22:17:17,978 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-03 22:17:17,978 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-03 22:17:17,978 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-03 22:17:17,978 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 19972
+2026-12-03 22:17:17,978 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-03 22:17:17,978 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-03 22:17:17,978 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-03 22:17:18,020 INFO [MDAnalysis.core.universe] The attribute(s) masses, types have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-03 22:17:18,021 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-03 22:17:18,021 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+2026-12-03 22:17:18,102 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-03 22:17:18,102 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-03 22:17:18,102 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-03 22:17:18,102 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-03 22:17:18,102 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-03 22:17:18,102 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 19972
+2026-12-03 22:17:18,102 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-03 22:17:18,102 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-03 22:17:18,102 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-03 22:17:18,142 INFO [MDAnalysis.core.universe] The attribute(s) masses, types have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-03 22:17:18,142 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-03 22:17:18,143 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+2026-12-03 22:17:18,146 INFO [squip.pipeline] Dynasor: 10001 frames, dt=100 fs, window=600 (60 ps), step=600, q<=2.5, <=500 q-points; F_incoh(q,0) expected 0.7563
+2026-12-03 22:17:18,181 INFO [compute_sqw]   Generated 498 q-points (q_max=2.5 rad/Angstrom)
+2026-12-03 22:17:18,181 INFO [compute_sqw]   Computing S(q,w) with:
+2026-12-03 22:17:18,181 INFO [compute_sqw]     dt = 100.000 fs
+2026-12-03 22:17:18,181 INFO [compute_sqw]     window_size = 600 frames = 60.0 ps
+2026-12-03 22:17:18,181 INFO [compute_sqw]     window_step = 600 frames = 60.0 ps
+2026-12-03 22:17:18,181 INFO [compute_sqw]     Frequency resolution: 0.0689 meV
+2026-12-03 22:17:18,181 INFO [compute_sqw]     Nyquist frequency: 20.7 meV
+2026-12-03 22:22:20,909 INFO [compute_sqw]   Complete: glycine_amber99sb_tip4pew_300K
+2026-12-03 22:22:20,918 INFO [squip.pipeline] [7/7] analyze_results -> /home/piotr/projects/SQUIP/running/runs/slice1ns/07_analyze_results
+2026-12-03 22:22:21,206 INFO [squip.pipeline] Check f_incoh_t0_matches_norm: PASS
+2026-12-03 22:22:21,206 INFO [squip.pipeline] Check q_range_covers_qens: PASS
+2026-12-03 22:22:21,206 INFO [squip.pipeline] Check sqw_coh_mostly_non_negative: FAIL
+2026-12-03 22:22:21,206 INFO [squip.pipeline] Check sqw_incoh_mostly_non_negative: PASS
+2026-12-03 22:22:21,891 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-03 22:22:21,891 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-03 22:22:21,891 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-03 22:22:21,891 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-03 22:22:21,891 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-03 22:22:21,891 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 19972
+2026-12-03 22:22:21,891 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-03 22:22:21,891 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-03 22:22:21,891 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-03 22:22:21,934 INFO [MDAnalysis.core.universe] The attribute(s) masses, types have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-03 22:22:21,935 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-03 22:22:21,935 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+2026-12-03 22:22:32,573 INFO [squip.pipeline] MSD cross-check (water O): D = 2.360e-05 cm^2/s
+2026-12-03 22:22:32,573 INFO [squip.pipeline] Results written to /home/piotr/projects/SQUIP/running/runs/slice1ns/07_analyze_results/results.json
+2026-12-03 22:22:32,573 INFO [squip.pipeline] D_total = 2.269e-05 (+-1.2e-07) cm^2/s ; D_H = 2.332e-05 cm^2/s
+2026-12-03 22:22:32,574 INFO [squip.pipeline] DONE. D_total = 2.269e-05 cm^2/s, D_H = 2.332e-05 cm^2/s. Results: /home/piotr/projects/SQUIP/running/runs/slice1ns/07_analyze_results/results.json
+2026-12-03 22:23:01,847 INFO [squip.pipeline] [1/7] prepare_system: cached, skipping
+2026-12-03 22:23:01,847 INFO [squip.pipeline] [2/7] energy_minimize: cached, skipping
+2026-12-03 22:23:01,847 INFO [squip.pipeline] [3/7] nvt_equilibrate: cached, skipping
+2026-12-03 22:23:01,847 INFO [squip.pipeline] [4/7] npt_equilibrate: cached, skipping
+2026-12-03 22:23:01,848 INFO [squip.pipeline] [5/7] production_md: cached, skipping
+2026-12-03 22:23:01,848 INFO [squip.pipeline] [6/7] compute_sqw -> /home/piotr/projects/SQUIP/running/runs/slice1ns/06_compute_sqw
+2026-12-03 22:23:02,113 WARNING [MDAnalysis.coordinates.AMBER] netCDF4 is not available. Writing AMBER ncdf files will be slow.
+2026-12-03 22:23:02,845 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-03 22:23:02,845 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-03 22:23:02,845 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-03 22:23:02,845 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-03 22:23:02,845 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-03 22:23:02,845 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 19972
+2026-12-03 22:23:02,845 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-03 22:23:02,845 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-03 22:23:02,845 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-03 22:23:02,890 INFO [MDAnalysis.core.universe] The attribute(s) types, masses have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-03 22:23:02,891 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-03 22:23:02,891 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+2026-12-03 22:23:02,895 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-03 22:23:02,895 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-03 22:23:02,895 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-03 22:23:02,895 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-03 22:23:02,895 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-03 22:23:02,895 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 19972
+2026-12-03 22:23:02,895 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-03 22:23:02,895 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-03 22:23:02,895 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-03 22:23:02,990 INFO [MDAnalysis.core.universe] The attribute(s) types, masses have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-03 22:23:02,990 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-03 22:23:02,990 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+2026-12-03 22:23:02,994 INFO [squip.pipeline] Dynasor: 10001 frames, dt=100 fs, window=600 (60 ps), step=600, q<=2.5, <=500 q-points; F_incoh(q,0) expected 0.0250
+2026-12-03 22:23:03,029 INFO [compute_sqw]   Generated 498 q-points (q_max=2.5 rad/Angstrom)
+2026-12-03 22:23:03,029 INFO [compute_sqw]   Computing S(q,w) with:
+2026-12-03 22:23:03,029 INFO [compute_sqw]     dt = 100.000 fs
+2026-12-03 22:23:03,029 INFO [compute_sqw]     window_size = 600 frames = 60.0 ps
+2026-12-03 22:23:03,029 INFO [compute_sqw]     window_step = 600 frames = 60.0 ps
+2026-12-03 22:23:03,029 INFO [compute_sqw]     Frequency resolution: 0.0689 meV
+2026-12-03 22:23:03,029 INFO [compute_sqw]     Nyquist frequency: 20.7 meV
+2026-12-03 22:23:32,380 INFO [compute_sqw]   Complete: glycine_amber99sb_tip4pew_300K_solute
+2026-12-03 22:23:32,390 INFO [squip.pipeline] [7/7] analyze_results -> /home/piotr/projects/SQUIP/running/runs/slice1ns/07_analyze_results
+2026-12-03 22:23:32,685 INFO [squip.pipeline] Check f_incoh_t0_matches_norm: PASS
+2026-12-03 22:23:32,685 INFO [squip.pipeline] Check q_range_covers_qens: PASS
+2026-12-03 22:23:32,685 INFO [squip.pipeline] Check sqw_coh_mostly_non_negative: FAIL
+2026-12-03 22:23:32,685 INFO [squip.pipeline] Check sqw_incoh_mostly_non_negative: PASS
+2026-12-03 22:23:33,482 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-03 22:23:33,482 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-03 22:23:33,482 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-03 22:23:33,482 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-03 22:23:33,482 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-03 22:23:33,482 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 19972
+2026-12-03 22:23:33,482 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-03 22:23:33,482 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-03 22:23:33,482 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-03 22:23:33,610 INFO [MDAnalysis.core.universe] The attribute(s) types, masses have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-03 22:23:33,610 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-03 22:23:33,611 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+2026-12-03 22:23:44,503 INFO [squip.pipeline] MSD cross-check (water O): D = 2.360e-05 cm^2/s
+2026-12-03 22:23:44,504 INFO [squip.pipeline] Results written to /home/piotr/projects/SQUIP/running/runs/slice1ns/07_analyze_results/results.json
+2026-12-03 22:23:44,504 INFO [squip.pipeline] D_total = 1.174e-05 (+-1.3e-07) cm^2/s ; D_H = 1.440e-05 cm^2/s
+2026-12-03 22:23:44,504 INFO [squip.pipeline] DONE. D_total = 1.174e-05 cm^2/s, D_H = 1.440e-05 cm^2/s. Results: /home/piotr/projects/SQUIP/running/runs/slice1ns/07_analyze_results/results.json

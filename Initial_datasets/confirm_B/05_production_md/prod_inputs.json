@@ -1,0 +1,16 @@
+{
+  "params": {
+    "temperature": 300.0,
+    "prod_ns": 1.0,
+    "frame_fs": 100.0,
+    "dt_fs": 2.0,
+    "seed": 20261203
+  },
+  "mean_box_nm": [
+    5.298613548278809,
+    5.298613548278809,
+    5.298613548278809
+  ],
+  "npt_gro_sha256": "48fc4d86386ce9bb7dc6c1dbab8933ff860e727711cf370dc13ed7415c81ec0e",
+  "top_sha256": "d0198be97af213f66a27136b7084bf8043e2b7a19744fbc775bd6ee9f941cc0b"
+}

@@ -1,0 +1,9 @@
+=== reproducible 10 ns — verification (run completed 2026-12-05 22:15) ===
+mean NPT box : 5.29796 nm ; Lx drift -0.00059 nm/ns (gate < 0.01 -> converged)
+prod.tpr box : 5.29796 nm ; matches mean: True
+pressure     : full -1.8 bar ; 2nd-half -1.1 bar ; 1-ns blocks -35..+28 ; SEM 6.2 bar  -> ~1 bar OK
+D_total      : 2.282e-5 +/- 1.4e-7 cm^2/s
+D_H          : 2.346e-5 cm^2/s
+D_total+YH   : 2.450e-5 ; independent water-O MSD 2.517e-5
+checks       : F0 PASS, q-range PASS ; S_coh soft-negative flag (non-blocking)
+mdrun        : -ntmpi 1 -ntomp 12 -reprod (bitwise-reproducible settings)

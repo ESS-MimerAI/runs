@@ -1,0 +1,783 @@
+2026-12-09 09:02:45 start p4_glycine_charmm27_350K_s20261304 seed=20261304 prod_ns=10: 150 GB free, required 40 GB
+2026-12-09 09:02:46,108 INFO [squip.pipeline] [1/7] prepare_system -> /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/01_prepare_system
+2026-12-09 09:02:46,108 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx --version
+2026-12-09 09:02:46,125 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx pdb2gmx -f /home/piotr/projects/SQUIP/inputs/structures/glycine_zw_charmm.pdb -o peptide.gro -p topol.top -ff charmm27 -water select -ignh
+2026-12-09 09:02:46,145 INFO [squip.pipeline] Box 5.400 nm (nmol=50, concentration=0 M)
+2026-12-09 09:02:46,146 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx insert-molecules -ci peptide.gro -nmol 50 -seed 20261304 -box 5.4 5.4 5.4 -o box.gro
+2026-12-09 09:02:46,161 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx solvate -cp box.gro -cs spc216 -o solvated.gro -p topol.top
+2026-12-09 09:02:46,262 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx grompp -f ions.mdp -c solvated.gro -p topol.top -o ions.tpr -maxwarn 1
+2026-12-09 09:02:46,342 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx select -s ions.tpr -select "SOL" resname SOL -on sol.ndx
+2026-12-09 09:02:46,361 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx genion -s ions.tpr -n sol.ndx -o neutral.gro -p topol.top -pname NA -nname CL -neutral -seed 20261304
+2026-12-09 09:02:46,390 INFO [squip.pipeline] System prepared: 50 solute molecules, 15071 atoms, seed 20261304
+2026-12-09 09:02:46,390 INFO [squip.pipeline] [2/7] energy_minimize -> /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/02_energy_minimize
+2026-12-09 09:02:46,390 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx grompp -f em.mdp -c /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/01_prepare_system/neutral.gro -p /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/01_prepare_system/topol.top -o em.tpr -maxwarn 0
+2026-12-09 09:02:46,461 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx mdrun -v -deffnm /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/02_energy_minimize/em -ntmpi 1 -ntomp 12
+2026-12-09 09:02:48,019 INFO [squip.pipeline] Energy minimisation converged
+2026-12-09 09:02:48,019 INFO [squip.pipeline] [3/7] nvt_equilibrate -> /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/03_nvt_equilibrate
+2026-12-09 09:02:48,019 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx grompp -f nvt.mdp -c /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/02_energy_minimize/em.gro -p /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/01_prepare_system/topol.top -o nvt.tpr -maxwarn 0
+2026-12-09 09:02:48,160 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx mdrun -v -deffnm /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/03_nvt_equilibrate/nvt -ntmpi 1 -ntomp 12
+2026-12-09 09:05:19,046 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx energy -f /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/03_nvt_equilibrate/nvt.edr -o /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/03_nvt_equilibrate/temperature.xvg -b 50
+2026-12-09 09:05:19,069 INFO [squip.pipeline] NVT mean T (last 50 ps): 350.87 K (target 350.0 K)
+2026-12-09 09:05:19,069 INFO [squip.pipeline] [4/7] npt_equilibrate -> /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/04_npt_equilibrate
+2026-12-09 09:05:19,524 WARNING [MDAnalysis.coordinates.AMBER] netCDF4 is not available. Writing AMBER ncdf files will be slow.
+2026-12-09 09:05:19,676 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx grompp -f npt.mdp -c /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/03_nvt_equilibrate/nvt.gro -t /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/03_nvt_equilibrate/nvt.cpt -p /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/01_prepare_system/topol.top -o npt.tpr -maxwarn 0
+2026-12-09 09:05:19,828 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx mdrun -v -deffnm /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/04_npt_equilibrate/npt -ntmpi 1 -ntomp 12
+2026-12-09 09:31:46,355 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx energy -f /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/04_npt_equilibrate/npt.edr -o /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/04_npt_equilibrate/density.xvg -b 500
+2026-12-09 09:31:46,375 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx energy -f /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/04_npt_equilibrate/npt.edr -o /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/04_npt_equilibrate/pressure.xvg -b 500
+2026-12-09 09:31:46,394 INFO [squip.pipeline] NPT mean density (last 500 ps): 981.0 kg/m^3, mean P: 1.5 bar
+2026-12-09 09:31:46,395 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-09 09:31:46,396 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-09 09:31:46,396 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-09 09:31:46,396 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-09 09:31:46,396 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-09 09:31:46,396 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 15071
+2026-12-09 09:31:46,396 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-09 09:31:46,396 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-09 09:31:46,396 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-09 09:31:46,444 INFO [MDAnalysis.core.universe] The attribute(s) types, masses have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-09 09:31:46,444 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-09 09:31:46,444 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+2026-12-09 09:31:46,824 INFO [squip.pipeline] Mean NPT box (2nd half): ['5.36504', '5.36504', '5.36504'] nm ; Lx drift -0.0033 nm/ns
+2026-12-09 09:31:46,824 INFO [squip.pipeline] [5/7] production_md -> /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/05_production_md
+2026-12-09 09:31:46,824 INFO [squip.pipeline] Production plan: 10.0 ns NVT, 5000000 steps, frame every 100 fs -> 5.43 GB (single trajectory)
+2026-12-09 09:31:46,824 INFO [squip.pipeline] Disk check: 160.1 GB free, need 5.4 GB (+5.0 GB margin)
+2026-12-09 09:31:46,913 INFO [MDAnalysis.core.universe] attribute types has been guessed successfully.
+2026-12-09 09:31:46,914 INFO [MDAnalysis.core.universe] attribute masses has been guessed successfully.
+2026-12-09 09:31:46,992 INFO [squip.pipeline] Scaled positions to mean box (factors ['1.00074', '1.00074', '1.00074'])
+2026-12-09 09:31:46,992 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx grompp -f reequil.mdp -c /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/05_production_md/scaled.gro -p /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/01_prepare_system/topol.top -o reequil.tpr -maxwarn 0
+2026-12-09 09:31:47,070 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx mdrun -v -deffnm /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/05_production_md/reequil -ntmpi 1 -ntomp 12
+2026-12-09 09:32:19,018 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx grompp -f prod.mdp -c /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/05_production_md/reequil.gro -t /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/05_production_md/reequil.cpt -p /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/01_prepare_system/topol.top -o prod.tpr -maxwarn 0
+2026-12-09 09:32:19,100 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-09 09:32:19,100 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-09 09:32:19,100 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-09 09:32:19,100 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-09 09:32:19,100 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-09 09:32:19,100 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 15071
+2026-12-09 09:32:19,100 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-09 09:32:19,100 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-09 09:32:19,100 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-09 09:32:19,339 INFO [MDAnalysis.core.universe] The attribute(s) types, masses have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-09 09:32:19,340 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-09 09:32:19,340 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+2026-12-09 09:32:19,340 INFO [squip.pipeline] Box check OK: ['5.36504', '5.36504', '5.36504'] nm
+2026-12-09 09:32:19,340 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx mdrun -v -deffnm /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/05_production_md/prod -ntmpi 1 -ntomp 12
+2026-12-09 14:35:20,993 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-09 14:35:20,993 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-09 14:35:20,993 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-09 14:35:20,993 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-09 14:35:20,994 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-09 14:35:20,994 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 15071
+2026-12-09 14:35:20,994 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-09 14:35:20,994 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-09 14:35:20,994 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-09 14:35:21,199 INFO [MDAnalysis.core.universe] The attribute(s) types, masses have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-09 14:35:21,200 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-09 14:35:21,200 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+2026-12-09 14:35:21,200 INFO [squip.pipeline] Box check OK: ['5.36504', '5.36504', '5.36504'] nm
+2026-12-09 14:35:21,201 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-09 14:35:21,201 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-09 14:35:21,201 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-09 14:35:21,201 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-09 14:35:21,201 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-09 14:35:21,201 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 15071
+2026-12-09 14:35:21,201 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-09 14:35:21,201 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-09 14:35:21,201 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-09 14:35:21,390 INFO [MDAnalysis.core.universe] The attribute(s) types, masses have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-09 14:35:21,390 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-09 14:35:21,391 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+2026-12-09 14:35:21,391 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx energy -f /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/05_production_md/prod.edr -o /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/05_production_md/temperature.xvg -b 5000.0
+2026-12-09 14:35:21,415 INFO [squip.pipeline] Production: 100001 frames, mean T (2nd half) 350.13 K
+2026-12-09 14:35:21,415 INFO [squip.pipeline] Running: /opt/gromacs/bin/gmx energy -f /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/05_production_md/prod.edr -o /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/05_production_md/pressure.xvg -b 0
+2026-12-09 14:35:21,437 INFO [squip.pipeline] Production mean pressure (full run): 6.0 +/- 6.4 bar (tolerance 50 bar)
+2026-12-09 14:35:21,438 INFO [squip.pipeline] Production complete: /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/05_production_md/prod.xtc (5.37 GB)
+2026-12-09 14:35:21,653 INFO [squip.pipeline] [1/7] prepare_system: cached, skipping
+2026-12-09 14:35:21,653 INFO [squip.pipeline] [2/7] energy_minimize: cached, skipping
+2026-12-09 14:35:21,654 INFO [squip.pipeline] [3/7] nvt_equilibrate: cached, skipping
+2026-12-09 14:35:21,654 INFO [squip.pipeline] [4/7] npt_equilibrate: cached, skipping
+2026-12-09 14:35:21,654 INFO [squip.pipeline] [5/7] production_md: cached, skipping
+2026-12-09 14:35:21,654 INFO [squip.pipeline] [6/7] compute_sqw -> /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/06_compute_sqw
+2026-12-09 14:35:21,953 WARNING [MDAnalysis.coordinates.AMBER] netCDF4 is not available. Writing AMBER ncdf files will be slow.
+2026-12-09 14:35:22,904 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-09 14:35:22,904 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-09 14:35:22,904 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-09 14:35:22,904 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-09 14:35:22,904 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-09 14:35:22,904 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 15071
+2026-12-09 14:35:22,905 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-09 14:35:22,905 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-09 14:35:22,905 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-09 14:35:22,976 INFO [MDAnalysis.core.universe] The attribute(s) masses, types have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-09 14:35:22,977 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-09 14:35:22,977 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+2026-12-09 14:35:23,091 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-09 14:35:23,091 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-09 14:35:23,091 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-09 14:35:23,091 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-09 14:35:23,091 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-09 14:35:23,091 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 15071
+2026-12-09 14:35:23,091 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-09 14:35:23,091 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-09 14:35:23,091 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-09 14:35:23,223 INFO [MDAnalysis.core.universe] The attribute(s) masses, types have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-09 14:35:23,224 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-09 14:35:23,225 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+INFO 2026-12-09 14:35:23: Trajectory file: /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/05_production_md/prod.xtc
+INFO 2026-12-09 14:35:23: Topology file:   /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/05_production_md/prod.tpr
+INFO 2026-12-09 14:35:23: Total number of particles: 15071
+INFO 2026-12-09 14:35:23: Number of atom types: 4
+INFO 2026-12-09 14:35:23: Number of atoms of type C: 100
+INFO 2026-12-09 14:35:23: Number of atoms of type H: 9964
+INFO 2026-12-09 14:35:23: Number of atoms of type N: 50
+INFO 2026-12-09 14:35:23: Number of atoms of type O: 4957
+INFO 2026-12-09 14:35:23: Simulation cell (in Angstrom):
+[[53.6504  0.      0.    ]
+ [ 0.     53.6504  0.    ]
+ [ 0.      0.     53.6504]]
+2026-12-09 14:35:23,230 INFO [squip.pipeline] Dynasor: 100001 frames, dt=100 fs, window=600 (60 ps), step=600, q<=2.5, <=500 q-points; F_incoh(q,0) expected 1.0000
+2026-12-09 14:35:23,231 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-09 14:35:23,231 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-09 14:35:23,231 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-09 14:35:23,231 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-09 14:35:23,231 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-09 14:35:23,231 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 15071
+2026-12-09 14:35:23,231 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-09 14:35:23,232 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-09 14:35:23,232 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-09 14:35:23,304 INFO [MDAnalysis.core.universe] The attribute(s) masses, types have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-09 14:35:23,305 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-09 14:35:23,305 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+INFO 2026-12-09 14:35:23: Trajectory file: /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/05_production_md/prod.xtc
+INFO 2026-12-09 14:35:23: Topology file:   /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/05_production_md/prod.tpr
+INFO 2026-12-09 14:35:23: Total number of particles: 15071
+INFO 2026-12-09 14:35:23: Number of atom types: 4
+INFO 2026-12-09 14:35:23: Number of atoms of type C: 100
+INFO 2026-12-09 14:35:23: Number of atoms of type H: 9964
+INFO 2026-12-09 14:35:23: Number of atoms of type N: 50
+INFO 2026-12-09 14:35:23: Number of atoms of type O: 4957
+INFO 2026-12-09 14:35:23: Simulation cell (in Angstrom):
+[[53.6504  0.      0.    ]
+ [ 0.     53.6504  0.    ]
+ [ 0.      0.     53.6504]]
+2026-12-09 14:35:23,311 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-09 14:35:23,311 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-09 14:35:23,311 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-09 14:35:23,311 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-09 14:35:23,311 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-09 14:35:23,311 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 15071
+2026-12-09 14:35:23,312 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-09 14:35:23,312 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-09 14:35:23,312 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-09 14:35:23,371 INFO [MDAnalysis.core.universe] The attribute(s) masses, types have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-09 14:35:23,371 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-09 14:35:23,371 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+INFO 2026-12-09 14:35:23: Trajectory file: /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/05_production_md/prod.xtc
+INFO 2026-12-09 14:35:23: Topology file:   /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/05_production_md/prod.tpr
+INFO 2026-12-09 14:35:23: Total number of particles: 15071
+INFO 2026-12-09 14:35:23: Number of atom types: 4
+INFO 2026-12-09 14:35:23: Number of atoms of type C: 100
+INFO 2026-12-09 14:35:23: Number of atoms of type H: 9964
+INFO 2026-12-09 14:35:23: Number of atoms of type N: 50
+INFO 2026-12-09 14:35:23: Number of atoms of type O: 4957
+INFO 2026-12-09 14:35:23: Simulation cell (in Angstrom):
+[[53.6504  0.      0.    ]
+ [ 0.     53.6504  0.    ]
+ [ 0.      0.     53.6504]]
+2026-12-09 14:35:23,377 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-09 14:35:23,377 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-09 14:35:23,377 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-09 14:35:23,377 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-09 14:35:23,377 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-09 14:35:23,377 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 15071
+2026-12-09 14:35:23,377 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-09 14:35:23,377 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-09 14:35:23,377 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-09 14:35:23,432 INFO [MDAnalysis.core.universe] The attribute(s) masses, types have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-09 14:35:23,432 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-09 14:35:23,433 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+INFO 2026-12-09 14:35:23: Trajectory file: /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/05_production_md/prod.xtc
+INFO 2026-12-09 14:35:23: Topology file:   /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/05_production_md/prod.tpr
+INFO 2026-12-09 14:35:23: Total number of particles: 15071
+INFO 2026-12-09 14:35:23: Number of atom types: 4
+INFO 2026-12-09 14:35:23: Number of atoms of type C: 100
+INFO 2026-12-09 14:35:23: Number of atoms of type H: 9964
+INFO 2026-12-09 14:35:23: Number of atoms of type N: 50
+INFO 2026-12-09 14:35:23: Number of atoms of type O: 4957
+INFO 2026-12-09 14:35:23: Simulation cell (in Angstrom):
+[[53.6504  0.      0.    ]
+ [ 0.     53.6504  0.    ]
+ [ 0.      0.     53.6504]]
+2026-12-09 14:35:23,438 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-09 14:35:23,438 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-09 14:35:23,438 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-09 14:35:23,438 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-09 14:35:23,438 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-09 14:35:23,438 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 15071
+2026-12-09 14:35:23,438 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-09 14:35:23,438 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-09 14:35:23,438 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-09 14:35:23,495 INFO [MDAnalysis.core.universe] The attribute(s) masses, types have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-09 14:35:23,496 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-09 14:35:23,496 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+INFO 2026-12-09 14:35:23: Trajectory file: /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/05_production_md/prod.xtc
+INFO 2026-12-09 14:35:23: Topology file:   /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/05_production_md/prod.tpr
+INFO 2026-12-09 14:35:23: Total number of particles: 15071
+INFO 2026-12-09 14:35:23: Number of atom types: 4
+INFO 2026-12-09 14:35:23: Number of atoms of type C: 100
+INFO 2026-12-09 14:35:23: Number of atoms of type H: 9964
+INFO 2026-12-09 14:35:23: Number of atoms of type N: 50
+INFO 2026-12-09 14:35:23: Number of atoms of type O: 4957
+INFO 2026-12-09 14:35:23: Simulation cell (in Angstrom):
+[[53.6504  0.      0.    ]
+ [ 0.     53.6504  0.    ]
+ [ 0.      0.     53.6504]]
+2026-12-09 14:35:23,501 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-09 14:35:23,501 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-09 14:35:23,501 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-09 14:35:23,501 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-09 14:35:23,501 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-09 14:35:23,501 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 15071
+2026-12-09 14:35:23,501 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-09 14:35:23,501 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-09 14:35:23,501 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-09 14:35:23,557 INFO [MDAnalysis.core.universe] The attribute(s) masses, types have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-09 14:35:23,558 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-09 14:35:23,558 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+INFO 2026-12-09 14:35:23: Trajectory file: /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/05_production_md/prod.xtc
+INFO 2026-12-09 14:35:23: Topology file:   /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/05_production_md/prod.tpr
+INFO 2026-12-09 14:35:23: Total number of particles: 15071
+INFO 2026-12-09 14:35:23: Number of atom types: 4
+INFO 2026-12-09 14:35:23: Number of atoms of type C: 100
+INFO 2026-12-09 14:35:23: Number of atoms of type H: 9964
+INFO 2026-12-09 14:35:23: Number of atoms of type N: 50
+INFO 2026-12-09 14:35:23: Number of atoms of type O: 4957
+INFO 2026-12-09 14:35:23: Simulation cell (in Angstrom):
+[[53.6504  0.      0.    ]
+ [ 0.     53.6504  0.    ]
+ [ 0.      0.     53.6504]]
+2026-12-09 14:35:23,562 INFO [squip.pipeline] Dynasor: 5 blocks of 20000 frames (2000 ps), 33 windows each
+INFO 2026-12-09 14:35:23: Pruning q-points from the range 0.163 < |q| < 2.5
+INFO 2026-12-09 14:35:23: Pruned from 40651 q-points to 482
+2026-12-09 14:35:23,609 INFO [compute_sqw]   Generated 482 q-points (q_max=2.5 rad/Angstrom)
+2026-12-09 14:35:23,609 INFO [compute_sqw]   Computing S(q,w) with:
+2026-12-09 14:35:23,610 INFO [compute_sqw]     dt = 100.000 fs
+2026-12-09 14:35:23,610 INFO [compute_sqw]     window_size = 600 frames = 60.0 ps
+2026-12-09 14:35:23,610 INFO [compute_sqw]     window_step = 600 frames = 60.0 ps
+2026-12-09 14:35:23,610 INFO [compute_sqw]     Frequency resolution: 0.0689 meV
+2026-12-09 14:35:23,610 INFO [compute_sqw]     Nyquist frequency: 20.7 meV
+2026-12-09 14:35:23,610 INFO [compute_sqw]   Block 1/5
+INFO 2026-12-09 14:35:23: Spacing between samples (frame_step): 1
+INFO 2026-12-09 14:35:23: Time between consecutive frames in input trajectory (dt): 100.00000149011612 fs
+INFO 2026-12-09 14:35:23: Time between consecutive frames used (dt * frame_step): 100.00000149011612 fs
+INFO 2026-12-09 14:35:23: Time window size (dt * frame_step * window_size): 60000.0 fs
+INFO 2026-12-09 14:35:23: Angular frequency resolution: dw = 0.000052 rad/fs = 0.034 meV
+INFO 2026-12-09 14:35:23: Maximum angular frequency (dw * window_size): 0.031416 rad/fs = 20.678 meV
+INFO 2026-12-09 14:35:23: Nyquist angular frequency (2pi / frame_step / dt / 2): 0.031416 rad/fs = 20.678 meV
+INFO 2026-12-09 14:35:23: Calculating incoherent part (self-part) of correlations
+INFO 2026-12-09 14:35:23: Number of q-points: 482
+INFO 2026-12-09 14:35:39: Processing window 0 to 600
+INFO 2026-12-09 14:37:32: Processing window 3000 to 3600
+INFO 2026-12-09 14:39:26: Processing window 6000 to 6600
+INFO 2026-12-09 14:41:20: Processing window 9000 to 9600
+INFO 2026-12-09 14:43:13: Processing window 12000 to 12600
+INFO 2026-12-09 14:45:03: Processing window 15000 to 15600
+INFO 2026-12-09 14:46:45: Processing window 18000 to 18600
+2026-12-09 14:47:41,735 INFO [compute_sqw]   Block 2/5
+INFO 2026-12-09 14:47:41: Spacing between samples (frame_step): 1
+INFO 2026-12-09 14:47:41: Time between consecutive frames in input trajectory (dt): 100.00000149011612 fs
+INFO 2026-12-09 14:47:41: Time between consecutive frames used (dt * frame_step): 100.00000149011612 fs
+INFO 2026-12-09 14:47:41: Time window size (dt * frame_step * window_size): 60000.0 fs
+INFO 2026-12-09 14:47:41: Angular frequency resolution: dw = 0.000052 rad/fs = 0.034 meV
+INFO 2026-12-09 14:47:41: Maximum angular frequency (dw * window_size): 0.031416 rad/fs = 20.678 meV
+INFO 2026-12-09 14:47:41: Nyquist angular frequency (2pi / frame_step / dt / 2): 0.031416 rad/fs = 20.678 meV
+INFO 2026-12-09 14:47:41: Calculating incoherent part (self-part) of correlations
+INFO 2026-12-09 14:47:41: Number of q-points: 482
+INFO 2026-12-09 14:47:54: Processing window 20000 to 20600
+INFO 2026-12-09 14:49:36: Processing window 23000 to 23600
+INFO 2026-12-09 14:51:18: Processing window 26000 to 26600
+INFO 2026-12-09 14:53:00: Processing window 29000 to 29600
+INFO 2026-12-09 14:54:42: Processing window 32000 to 32600
+INFO 2026-12-09 14:56:25: Processing window 35000 to 35600
+INFO 2026-12-09 14:58:07: Processing window 38000 to 38600
+2026-12-09 14:59:04,195 INFO [compute_sqw]   Block 3/5
+INFO 2026-12-09 14:59:04: Spacing between samples (frame_step): 1
+INFO 2026-12-09 14:59:04: Time between consecutive frames in input trajectory (dt): 100.00000149011612 fs
+INFO 2026-12-09 14:59:04: Time between consecutive frames used (dt * frame_step): 100.00000149011612 fs
+INFO 2026-12-09 14:59:04: Time window size (dt * frame_step * window_size): 60000.0 fs
+INFO 2026-12-09 14:59:04: Angular frequency resolution: dw = 0.000052 rad/fs = 0.034 meV
+INFO 2026-12-09 14:59:04: Maximum angular frequency (dw * window_size): 0.031416 rad/fs = 20.678 meV
+INFO 2026-12-09 14:59:04: Nyquist angular frequency (2pi / frame_step / dt / 2): 0.031416 rad/fs = 20.678 meV
+INFO 2026-12-09 14:59:04: Calculating incoherent part (self-part) of correlations
+INFO 2026-12-09 14:59:04: Number of q-points: 482
+INFO 2026-12-09 14:59:17: Processing window 40000 to 40600
+INFO 2026-12-09 15:01:01: Processing window 43000 to 43600
+INFO 2026-12-09 15:02:44: Processing window 46000 to 46600
+INFO 2026-12-09 15:04:29: Processing window 49000 to 49600
+INFO 2026-12-09 15:06:14: Processing window 52000 to 52600
+INFO 2026-12-09 15:07:59: Processing window 55000 to 55600
+INFO 2026-12-09 15:09:44: Processing window 58000 to 58600
+2026-12-09 15:10:41,735 INFO [compute_sqw]   Block 4/5
+INFO 2026-12-09 15:10:41: Spacing between samples (frame_step): 1
+INFO 2026-12-09 15:10:41: Time between consecutive frames in input trajectory (dt): 100.00000149011612 fs
+INFO 2026-12-09 15:10:41: Time between consecutive frames used (dt * frame_step): 100.00000149011612 fs
+INFO 2026-12-09 15:10:41: Time window size (dt * frame_step * window_size): 60000.0 fs
+INFO 2026-12-09 15:10:41: Angular frequency resolution: dw = 0.000052 rad/fs = 0.034 meV
+INFO 2026-12-09 15:10:41: Maximum angular frequency (dw * window_size): 0.031416 rad/fs = 20.678 meV
+INFO 2026-12-09 15:10:41: Nyquist angular frequency (2pi / frame_step / dt / 2): 0.031416 rad/fs = 20.678 meV
+INFO 2026-12-09 15:10:41: Calculating incoherent part (self-part) of correlations
+INFO 2026-12-09 15:10:41: Number of q-points: 482
+INFO 2026-12-09 15:10:54: Processing window 60000 to 60600
+INFO 2026-12-09 15:12:39: Processing window 63000 to 63600
+INFO 2026-12-09 15:14:24: Processing window 66000 to 66600
+INFO 2026-12-09 15:16:09: Processing window 69000 to 69600
+INFO 2026-12-09 15:17:54: Processing window 72000 to 72600
+INFO 2026-12-09 15:19:39: Processing window 75000 to 75600
+INFO 2026-12-09 15:21:24: Processing window 78000 to 78600
+2026-12-09 15:22:21,868 INFO [compute_sqw]   Block 5/5
+INFO 2026-12-09 15:22:21: Spacing between samples (frame_step): 1
+INFO 2026-12-09 15:22:21: Time between consecutive frames in input trajectory (dt): 100.00000149011612 fs
+INFO 2026-12-09 15:22:21: Time between consecutive frames used (dt * frame_step): 100.00000149011612 fs
+INFO 2026-12-09 15:22:21: Time window size (dt * frame_step * window_size): 60000.0 fs
+INFO 2026-12-09 15:22:21: Angular frequency resolution: dw = 0.000052 rad/fs = 0.034 meV
+INFO 2026-12-09 15:22:21: Maximum angular frequency (dw * window_size): 0.031416 rad/fs = 20.678 meV
+INFO 2026-12-09 15:22:21: Nyquist angular frequency (2pi / frame_step / dt / 2): 0.031416 rad/fs = 20.678 meV
+INFO 2026-12-09 15:22:21: Calculating incoherent part (self-part) of correlations
+INFO 2026-12-09 15:22:21: Number of q-points: 482
+INFO 2026-12-09 15:22:34: Processing window 80000 to 80600
+INFO 2026-12-09 15:24:19: Processing window 83000 to 83600
+INFO 2026-12-09 15:26:04: Processing window 86000 to 86600
+INFO 2026-12-09 15:27:33: Processing window 89000 to 89600
+INFO 2026-12-09 15:28:59: Processing window 92000 to 92600
+INFO 2026-12-09 15:30:26: Processing window 95000 to 95600
+INFO 2026-12-09 15:31:52: Processing window 98000 to 98600
+2026-12-09 15:32:43,674 INFO [compute_sqw]   Complete: glycine_charmm27_tip3p_350K
+2026-12-09 15:32:43,685 INFO [squip.pipeline] [7/7] analyze_results -> /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/07_analyze_results
+2026-12-09 15:32:43,980 INFO [squip.pipeline] Check f_incoh_t0_matches_norm: PASS
+2026-12-09 15:32:43,980 INFO [squip.pipeline] Check q_range_covers_qens: PASS
+2026-12-09 15:32:43,980 INFO [squip.pipeline] Check sqw_coh_mostly_non_negative: FAIL
+2026-12-09 15:32:43,980 INFO [squip.pipeline] Check sqw_incoh_mostly_non_negative: PASS
+2026-12-09 15:32:45,705 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-09 15:32:45,705 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-09 15:32:45,705 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-09 15:32:45,705 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-09 15:32:45,705 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-09 15:32:45,705 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 15071
+2026-12-09 15:32:45,705 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-09 15:32:45,705 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-09 15:32:45,705 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-09 15:32:45,744 INFO [MDAnalysis.core.universe] The attribute(s) masses, types have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-09 15:32:45,745 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-09 15:32:45,745 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+2026-12-09 15:34:26,212 INFO [squip.pipeline] MSD cross-check (water O): D = 9.271e-05 cm^2/s
+2026-12-09 15:34:26,214 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-09 15:34:26,214 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-09 15:34:26,214 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-09 15:34:26,214 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-09 15:34:26,214 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-09 15:34:26,214 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 15071
+2026-12-09 15:34:26,214 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-09 15:34:26,214 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-09 15:34:26,214 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-09 15:34:26,253 INFO [MDAnalysis.core.universe] The attribute(s) masses, types have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-09 15:34:26,253 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-09 15:34:26,253 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+2026-12-09 15:35:44,386 INFO [squip.pipeline] Results written to /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/07_analyze_results/results.json
+2026-12-09 15:35:44,386 INFO [squip.pipeline] D_total = 8.353e-05 (+-2.1e-07) cm^2/s ; D_H = 8.665e-05 cm^2/s
+2026-12-09 15:35:44,387 INFO [squip.pipeline] DONE. D_total = 8.353e-05 cm^2/s, D_H = 8.665e-05 cm^2/s. Results: /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/07_analyze_results/results.json
+============================================================
+Validation: glycine_charmm27_tip3p_350K
+============================================================
+Min S_coh(q,w): -154.978501
+Min S_incoh(q,w): -0.023693
+S(q) from F(q,0): [0.3108, 15071.0000]
+F_incoh(q,0) range: [1.0000, 1.0000]
+q-range (rad/Angstrom): [0.000, 2.490]
+Number of q-bins: 30
+Energy range (meV): [0.000, 20.661]
+Energy resolution (meV): 0.0344
+Time range (ps): [0, 60.0]
+2026-12-09 15:35:44,890 INFO [squip.pipeline] [1/7] prepare_system: cached, skipping
+2026-12-09 15:35:44,891 INFO [squip.pipeline] [2/7] energy_minimize: cached, skipping
+2026-12-09 15:35:44,891 INFO [squip.pipeline] [3/7] nvt_equilibrate: cached, skipping
+2026-12-09 15:35:44,891 INFO [squip.pipeline] [4/7] npt_equilibrate: cached, skipping
+2026-12-09 15:35:44,891 INFO [squip.pipeline] [5/7] production_md: cached, skipping
+2026-12-09 15:35:44,891 INFO [squip.pipeline] [6/7] compute_sqw -> /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/06_compute_sqw
+2026-12-09 15:35:45,138 WARNING [MDAnalysis.coordinates.AMBER] netCDF4 is not available. Writing AMBER ncdf files will be slow.
+2026-12-09 15:35:45,846 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-09 15:35:45,846 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-09 15:35:45,846 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-09 15:35:45,846 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-09 15:35:45,846 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-09 15:35:45,846 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 15071
+2026-12-09 15:35:45,846 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-09 15:35:45,846 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-09 15:35:45,846 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-09 15:35:45,887 INFO [MDAnalysis.core.universe] The attribute(s) types, masses have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-09 15:35:45,887 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-09 15:35:45,888 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+2026-12-09 15:35:45,891 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-09 15:35:45,891 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-09 15:35:45,891 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-09 15:35:45,891 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-09 15:35:45,891 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-09 15:35:45,891 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 15071
+2026-12-09 15:35:45,891 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-09 15:35:45,891 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-09 15:35:45,891 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-09 15:35:45,976 INFO [MDAnalysis.core.universe] The attribute(s) types, masses have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-09 15:35:45,976 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-09 15:35:45,976 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+INFO 2026-12-09 15:35:45: Trajectory file: /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/05_production_md/prod.xtc
+INFO 2026-12-09 15:35:45: Topology file:   /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/05_production_md/prod.tpr
+INFO 2026-12-09 15:35:45: Total number of particles: 15071
+INFO 2026-12-09 15:35:45: Number of atom types: 4
+INFO 2026-12-09 15:35:45: Number of atoms of type C: 100
+INFO 2026-12-09 15:35:45: Number of atoms of type H: 250
+INFO 2026-12-09 15:35:45: Number of atoms of type N: 50
+INFO 2026-12-09 15:35:45: Number of atoms of type O: 100
+INFO 2026-12-09 15:35:45: Simulation cell (in Angstrom):
+[[53.6504  0.      0.    ]
+ [ 0.     53.6504  0.    ]
+ [ 0.      0.     53.6504]]
+2026-12-09 15:35:45,979 INFO [squip.pipeline] Dynasor: 100001 frames, dt=100 fs, window=600 (60 ps), step=600, q<=2.5, <=500 q-points; F_incoh(q,0) expected 0.0332
+2026-12-09 15:35:45,980 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-09 15:35:45,980 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-09 15:35:45,980 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-09 15:35:45,980 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-09 15:35:45,980 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-09 15:35:45,980 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 15071
+2026-12-09 15:35:45,980 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-09 15:35:45,980 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-09 15:35:45,980 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-09 15:35:46,019 INFO [MDAnalysis.core.universe] The attribute(s) types, masses have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-09 15:35:46,019 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-09 15:35:46,019 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+INFO 2026-12-09 15:35:46: Trajectory file: /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/05_production_md/prod.xtc
+INFO 2026-12-09 15:35:46: Topology file:   /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/05_production_md/prod.tpr
+INFO 2026-12-09 15:35:46: Total number of particles: 15071
+INFO 2026-12-09 15:35:46: Number of atom types: 4
+INFO 2026-12-09 15:35:46: Number of atoms of type C: 100
+INFO 2026-12-09 15:35:46: Number of atoms of type H: 250
+INFO 2026-12-09 15:35:46: Number of atoms of type N: 50
+INFO 2026-12-09 15:35:46: Number of atoms of type O: 100
+INFO 2026-12-09 15:35:46: Simulation cell (in Angstrom):
+[[53.6504  0.      0.    ]
+ [ 0.     53.6504  0.    ]
+ [ 0.      0.     53.6504]]
+2026-12-09 15:35:46,023 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-09 15:35:46,023 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-09 15:35:46,023 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-09 15:35:46,023 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-09 15:35:46,023 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-09 15:35:46,023 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 15071
+2026-12-09 15:35:46,023 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-09 15:35:46,023 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-09 15:35:46,023 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-09 15:35:46,062 INFO [MDAnalysis.core.universe] The attribute(s) types, masses have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-09 15:35:46,063 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-09 15:35:46,063 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+INFO 2026-12-09 15:35:46: Trajectory file: /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/05_production_md/prod.xtc
+INFO 2026-12-09 15:35:46: Topology file:   /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/05_production_md/prod.tpr
+INFO 2026-12-09 15:35:46: Total number of particles: 15071
+INFO 2026-12-09 15:35:46: Number of atom types: 4
+INFO 2026-12-09 15:35:46: Number of atoms of type C: 100
+INFO 2026-12-09 15:35:46: Number of atoms of type H: 250
+INFO 2026-12-09 15:35:46: Number of atoms of type N: 50
+INFO 2026-12-09 15:35:46: Number of atoms of type O: 100
+INFO 2026-12-09 15:35:46: Simulation cell (in Angstrom):
+[[53.6504  0.      0.    ]
+ [ 0.     53.6504  0.    ]
+ [ 0.      0.     53.6504]]
+2026-12-09 15:35:46,066 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-09 15:35:46,066 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-09 15:35:46,066 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-09 15:35:46,066 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-09 15:35:46,066 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-09 15:35:46,066 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 15071
+2026-12-09 15:35:46,066 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-09 15:35:46,066 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-09 15:35:46,066 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-09 15:35:46,104 INFO [MDAnalysis.core.universe] The attribute(s) types, masses have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-09 15:35:46,105 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-09 15:35:46,105 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+INFO 2026-12-09 15:35:46: Trajectory file: /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/05_production_md/prod.xtc
+INFO 2026-12-09 15:35:46: Topology file:   /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/05_production_md/prod.tpr
+INFO 2026-12-09 15:35:46: Total number of particles: 15071
+INFO 2026-12-09 15:35:46: Number of atom types: 4
+INFO 2026-12-09 15:35:46: Number of atoms of type C: 100
+INFO 2026-12-09 15:35:46: Number of atoms of type H: 250
+INFO 2026-12-09 15:35:46: Number of atoms of type N: 50
+INFO 2026-12-09 15:35:46: Number of atoms of type O: 100
+INFO 2026-12-09 15:35:46: Simulation cell (in Angstrom):
+[[53.6504  0.      0.    ]
+ [ 0.     53.6504  0.    ]
+ [ 0.      0.     53.6504]]
+2026-12-09 15:35:46,108 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-09 15:35:46,108 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-09 15:35:46,108 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-09 15:35:46,108 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-09 15:35:46,108 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-09 15:35:46,108 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 15071
+2026-12-09 15:35:46,108 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-09 15:35:46,108 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-09 15:35:46,108 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-09 15:35:46,148 INFO [MDAnalysis.core.universe] The attribute(s) types, masses have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-09 15:35:46,148 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-09 15:35:46,148 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+INFO 2026-12-09 15:35:46: Trajectory file: /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/05_production_md/prod.xtc
+INFO 2026-12-09 15:35:46: Topology file:   /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/05_production_md/prod.tpr
+INFO 2026-12-09 15:35:46: Total number of particles: 15071
+INFO 2026-12-09 15:35:46: Number of atom types: 4
+INFO 2026-12-09 15:35:46: Number of atoms of type C: 100
+INFO 2026-12-09 15:35:46: Number of atoms of type H: 250
+INFO 2026-12-09 15:35:46: Number of atoms of type N: 50
+INFO 2026-12-09 15:35:46: Number of atoms of type O: 100
+INFO 2026-12-09 15:35:46: Simulation cell (in Angstrom):
+[[53.6504  0.      0.    ]
+ [ 0.     53.6504  0.    ]
+ [ 0.      0.     53.6504]]
+2026-12-09 15:35:46,151 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-09 15:35:46,151 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-09 15:35:46,151 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-09 15:35:46,152 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-09 15:35:46,152 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-09 15:35:46,152 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 15071
+2026-12-09 15:35:46,152 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-09 15:35:46,152 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-09 15:35:46,152 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-09 15:35:46,190 INFO [MDAnalysis.core.universe] The attribute(s) types, masses have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-09 15:35:46,191 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-09 15:35:46,191 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+INFO 2026-12-09 15:35:46: Trajectory file: /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/05_production_md/prod.xtc
+INFO 2026-12-09 15:35:46: Topology file:   /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/05_production_md/prod.tpr
+INFO 2026-12-09 15:35:46: Total number of particles: 15071
+INFO 2026-12-09 15:35:46: Number of atom types: 4
+INFO 2026-12-09 15:35:46: Number of atoms of type C: 100
+INFO 2026-12-09 15:35:46: Number of atoms of type H: 250
+INFO 2026-12-09 15:35:46: Number of atoms of type N: 50
+INFO 2026-12-09 15:35:46: Number of atoms of type O: 100
+INFO 2026-12-09 15:35:46: Simulation cell (in Angstrom):
+[[53.6504  0.      0.    ]
+ [ 0.     53.6504  0.    ]
+ [ 0.      0.     53.6504]]
+2026-12-09 15:35:46,193 INFO [squip.pipeline] Dynasor: 5 blocks of 20000 frames (2000 ps), 33 windows each
+INFO 2026-12-09 15:35:46: Pruning q-points from the range 0.163 < |q| < 2.5
+INFO 2026-12-09 15:35:46: Pruned from 40651 q-points to 482
+2026-12-09 15:35:46,227 INFO [compute_sqw]   Generated 482 q-points (q_max=2.5 rad/Angstrom)
+2026-12-09 15:35:46,227 INFO [compute_sqw]   Computing S(q,w) with:
+2026-12-09 15:35:46,227 INFO [compute_sqw]     dt = 100.000 fs
+2026-12-09 15:35:46,227 INFO [compute_sqw]     window_size = 600 frames = 60.0 ps
+2026-12-09 15:35:46,227 INFO [compute_sqw]     window_step = 600 frames = 60.0 ps
+2026-12-09 15:35:46,227 INFO [compute_sqw]     Frequency resolution: 0.0689 meV
+2026-12-09 15:35:46,227 INFO [compute_sqw]     Nyquist frequency: 20.7 meV
+2026-12-09 15:35:46,227 INFO [compute_sqw]   Block 1/5
+INFO 2026-12-09 15:35:46: Spacing between samples (frame_step): 1
+INFO 2026-12-09 15:35:46: Time between consecutive frames in input trajectory (dt): 100.00000149011612 fs
+INFO 2026-12-09 15:35:46: Time between consecutive frames used (dt * frame_step): 100.00000149011612 fs
+INFO 2026-12-09 15:35:46: Time window size (dt * frame_step * window_size): 60000.0 fs
+INFO 2026-12-09 15:35:46: Angular frequency resolution: dw = 0.000052 rad/fs = 0.034 meV
+INFO 2026-12-09 15:35:46: Maximum angular frequency (dw * window_size): 0.031416 rad/fs = 20.678 meV
+INFO 2026-12-09 15:35:46: Nyquist angular frequency (2pi / frame_step / dt / 2): 0.031416 rad/fs = 20.678 meV
+INFO 2026-12-09 15:35:46: Calculating incoherent part (self-part) of correlations
+INFO 2026-12-09 15:35:46: Number of q-points: 482
+INFO 2026-12-09 15:35:48: Processing window 0 to 600
+INFO 2026-12-09 15:35:55: Processing window 3000 to 3600
+INFO 2026-12-09 15:36:02: Processing window 6000 to 6600
+INFO 2026-12-09 15:36:09: Processing window 9000 to 9600
+INFO 2026-12-09 15:36:16: Processing window 12000 to 12600
+INFO 2026-12-09 15:36:23: Processing window 15000 to 15600
+INFO 2026-12-09 15:36:30: Processing window 18000 to 18600
+2026-12-09 15:36:34,292 INFO [compute_sqw]   Block 2/5
+INFO 2026-12-09 15:36:34: Spacing between samples (frame_step): 1
+INFO 2026-12-09 15:36:34: Time between consecutive frames in input trajectory (dt): 100.00000149011612 fs
+INFO 2026-12-09 15:36:34: Time between consecutive frames used (dt * frame_step): 100.00000149011612 fs
+INFO 2026-12-09 15:36:34: Time window size (dt * frame_step * window_size): 60000.0 fs
+INFO 2026-12-09 15:36:34: Angular frequency resolution: dw = 0.000052 rad/fs = 0.034 meV
+INFO 2026-12-09 15:36:34: Maximum angular frequency (dw * window_size): 0.031416 rad/fs = 20.678 meV
+INFO 2026-12-09 15:36:34: Nyquist angular frequency (2pi / frame_step / dt / 2): 0.031416 rad/fs = 20.678 meV
+INFO 2026-12-09 15:36:34: Calculating incoherent part (self-part) of correlations
+INFO 2026-12-09 15:36:34: Number of q-points: 482
+INFO 2026-12-09 15:36:35: Processing window 20000 to 20600
+INFO 2026-12-09 15:36:42: Processing window 23000 to 23600
+INFO 2026-12-09 15:36:49: Processing window 26000 to 26600
+INFO 2026-12-09 15:36:56: Processing window 29000 to 29600
+INFO 2026-12-09 15:37:03: Processing window 32000 to 32600
+INFO 2026-12-09 15:37:10: Processing window 35000 to 35600
+INFO 2026-12-09 15:37:17: Processing window 38000 to 38600
+2026-12-09 15:37:21,463 INFO [compute_sqw]   Block 3/5
+INFO 2026-12-09 15:37:21: Spacing between samples (frame_step): 1
+INFO 2026-12-09 15:37:21: Time between consecutive frames in input trajectory (dt): 100.00000149011612 fs
+INFO 2026-12-09 15:37:21: Time between consecutive frames used (dt * frame_step): 100.00000149011612 fs
+INFO 2026-12-09 15:37:21: Time window size (dt * frame_step * window_size): 60000.0 fs
+INFO 2026-12-09 15:37:21: Angular frequency resolution: dw = 0.000052 rad/fs = 0.034 meV
+INFO 2026-12-09 15:37:21: Maximum angular frequency (dw * window_size): 0.031416 rad/fs = 20.678 meV
+INFO 2026-12-09 15:37:21: Nyquist angular frequency (2pi / frame_step / dt / 2): 0.031416 rad/fs = 20.678 meV
+INFO 2026-12-09 15:37:21: Calculating incoherent part (self-part) of correlations
+INFO 2026-12-09 15:37:21: Number of q-points: 482
+INFO 2026-12-09 15:37:22: Processing window 40000 to 40600
+INFO 2026-12-09 15:37:29: Processing window 43000 to 43600
+INFO 2026-12-09 15:37:36: Processing window 46000 to 46600
+INFO 2026-12-09 15:37:43: Processing window 49000 to 49600
+INFO 2026-12-09 15:37:50: Processing window 52000 to 52600
+INFO 2026-12-09 15:37:57: Processing window 55000 to 55600
+INFO 2026-12-09 15:38:04: Processing window 58000 to 58600
+2026-12-09 15:38:08,636 INFO [compute_sqw]   Block 4/5
+INFO 2026-12-09 15:38:08: Spacing between samples (frame_step): 1
+INFO 2026-12-09 15:38:08: Time between consecutive frames in input trajectory (dt): 100.00000149011612 fs
+INFO 2026-12-09 15:38:08: Time between consecutive frames used (dt * frame_step): 100.00000149011612 fs
+INFO 2026-12-09 15:38:08: Time window size (dt * frame_step * window_size): 60000.0 fs
+INFO 2026-12-09 15:38:08: Angular frequency resolution: dw = 0.000052 rad/fs = 0.034 meV
+INFO 2026-12-09 15:38:08: Maximum angular frequency (dw * window_size): 0.031416 rad/fs = 20.678 meV
+INFO 2026-12-09 15:38:08: Nyquist angular frequency (2pi / frame_step / dt / 2): 0.031416 rad/fs = 20.678 meV
+INFO 2026-12-09 15:38:08: Calculating incoherent part (self-part) of correlations
+INFO 2026-12-09 15:38:08: Number of q-points: 482
+INFO 2026-12-09 15:38:09: Processing window 60000 to 60600
+INFO 2026-12-09 15:38:16: Processing window 63000 to 63600
+INFO 2026-12-09 15:38:23: Processing window 66000 to 66600
+INFO 2026-12-09 15:38:30: Processing window 69000 to 69600
+INFO 2026-12-09 15:38:37: Processing window 72000 to 72600
+INFO 2026-12-09 15:38:44: Processing window 75000 to 75600
+INFO 2026-12-09 15:38:51: Processing window 78000 to 78600
+2026-12-09 15:38:55,722 INFO [compute_sqw]   Block 5/5
+INFO 2026-12-09 15:38:55: Spacing between samples (frame_step): 1
+INFO 2026-12-09 15:38:55: Time between consecutive frames in input trajectory (dt): 100.00000149011612 fs
+INFO 2026-12-09 15:38:55: Time between consecutive frames used (dt * frame_step): 100.00000149011612 fs
+INFO 2026-12-09 15:38:55: Time window size (dt * frame_step * window_size): 60000.0 fs
+INFO 2026-12-09 15:38:55: Angular frequency resolution: dw = 0.000052 rad/fs = 0.034 meV
+INFO 2026-12-09 15:38:55: Maximum angular frequency (dw * window_size): 0.031416 rad/fs = 20.678 meV
+INFO 2026-12-09 15:38:55: Nyquist angular frequency (2pi / frame_step / dt / 2): 0.031416 rad/fs = 20.678 meV
+INFO 2026-12-09 15:38:55: Calculating incoherent part (self-part) of correlations
+INFO 2026-12-09 15:38:55: Number of q-points: 482
+INFO 2026-12-09 15:38:56: Processing window 80000 to 80600
+INFO 2026-12-09 15:39:03: Processing window 83000 to 83600
+INFO 2026-12-09 15:39:10: Processing window 86000 to 86600
+INFO 2026-12-09 15:39:17: Processing window 89000 to 89600
+INFO 2026-12-09 15:39:24: Processing window 92000 to 92600
+INFO 2026-12-09 15:39:31: Processing window 95000 to 95600
+INFO 2026-12-09 15:39:38: Processing window 98000 to 98600
+2026-12-09 15:39:45,295 INFO [compute_sqw]   Complete: glycine_charmm27_tip3p_350K_solute
+2026-12-09 15:39:45,300 INFO [squip.pipeline] [7/7] analyze_results -> /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/07_analyze_results
+2026-12-09 15:39:45,581 INFO [squip.pipeline] Check f_incoh_t0_matches_norm: PASS
+2026-12-09 15:39:45,581 INFO [squip.pipeline] Check q_range_covers_qens: PASS
+2026-12-09 15:39:45,581 INFO [squip.pipeline] Check sqw_coh_mostly_non_negative: FAIL
+2026-12-09 15:39:45,581 INFO [squip.pipeline] Check sqw_incoh_mostly_non_negative: PASS
+2026-12-09 15:39:51,031 INFO [squip.pipeline] Species D (cm^2/s): total 8.353e-05, all_H 8.665e-05, solute_H 3.382e-05, water_H 8.956e-05
+2026-12-09 15:39:51,584 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-09 15:39:51,584 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-09 15:39:51,584 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-09 15:39:51,584 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-09 15:39:51,584 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-09 15:39:51,584 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 15071
+2026-12-09 15:39:51,584 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-09 15:39:51,584 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-09 15:39:51,584 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-09 15:39:51,623 INFO [MDAnalysis.core.universe] The attribute(s) types, masses have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-09 15:39:51,623 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-09 15:39:51,624 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+2026-12-09 15:41:31,468 INFO [squip.pipeline] MSD cross-check (water O): D = 9.271e-05 cm^2/s
+2026-12-09 15:41:31,471 INFO [MDAnalysis.topology.TPRparser] Gromacs version   : b'VERSION 2024.4'
+2026-12-09 15:41:31,471 INFO [MDAnalysis.topology.TPRparser] tpx version       : 134
+2026-12-09 15:41:31,471 INFO [MDAnalysis.topology.TPRparser] tpx generation    : 28
+2026-12-09 15:41:31,471 INFO [MDAnalysis.topology.TPRparser] tpx precision     : 4
+2026-12-09 15:41:31,471 INFO [MDAnalysis.topology.TPRparser] tpx file_tag      : b'release'
+2026-12-09 15:41:31,471 INFO [MDAnalysis.topology.TPRparser] tpx natoms        : 15071
+2026-12-09 15:41:31,471 INFO [MDAnalysis.topology.TPRparser] tpx ngtc          : 1
+2026-12-09 15:41:31,471 INFO [MDAnalysis.topology.TPRparser] tpx fep_state     : 0
+2026-12-09 15:41:31,471 INFO [MDAnalysis.topology.TPRparser] tpx lambda        : 0.0
+2026-12-09 15:41:31,510 INFO [MDAnalysis.core.universe] The attribute(s) types, masses have already been read from the topology file. The guesser will only guess empty values for this attribute, if any exists. To overwrite it by completely guessed values, you can pass the attribute to the force_guess parameter instead of the to_guess one
+2026-12-09 15:41:31,511 INFO [MDAnalysis.guesser.base] There is no empty types values. Guesser did not guess any new values for types attribute
+2026-12-09 15:41:31,511 INFO [MDAnalysis.guesser.base] There is no empty masses values. Guesser did not guess any new values for masses attribute
+2026-12-09 15:42:49,405 INFO [squip.pipeline] Results written to /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/07_analyze_results/results.json
+2026-12-09 15:42:49,405 INFO [squip.pipeline] D_total = 3.144e-05 (+-1.1e-07) cm^2/s ; D_H = 3.382e-05 cm^2/s
+2026-12-09 15:42:49,405 INFO [squip.pipeline] DONE. D_total = 3.144e-05 cm^2/s, D_H = 3.382e-05 cm^2/s. Results: /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/07_analyze_results/results.json
+============================================================
+Validation: glycine_charmm27_tip3p_350K_solute
+============================================================
+Min S_coh(q,w): -71.820876
+Min S_incoh(q,w): -0.054866
+S(q) from F(q,0): [0.0253, 16.5881]
+F_incoh(q,0) range: [0.0332, 0.0332]
+q-range (rad/Angstrom): [0.000, 2.490]
+Number of q-bins: 30
+Energy range (meV): [0.000, 20.661]
+Energy resolution (meV): 0.0344
+Time range (ps): [0, 60.0]
+  COM trajectory: frame 0/100001
+  COM trajectory: frame 20000/100001
+  COM trajectory: frame 40000/100001
+  COM trajectory: frame 60000/100001
+  COM trajectory: frame 80000/100001
+  COM trajectory: frame 100000/100001
+Wrote /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/07_analyze_results_all/species_validation.png
+
+COM MSD (5 blocks, fit 20-200 ps):
+  water  D = 9.271e-05 +/- 1.537e-07 cm^2/s   blocks: 9.23 9.28 9.24 9.30 9.30
+  solute D = 2.742e-05 +/- 5.311e-07 cm^2/s   blocks: 2.62 2.74 2.79 2.91 2.64
+
+   Q    Q^2   | Gamma_fit/(hbar D_COM Q^2):  water  solute | HWHM ratio: water  solute
+  0.117 0.014 |  1.002   1.156  |  2.428   7.316
+  0.176 0.031 |  0.985   1.150  |  1.348   3.468
+  0.268 0.072 |  0.978   1.148  |  1.064   1.755
+  0.359 0.129 |  0.980   1.159  |  0.987   1.260
+  0.421 0.178 |  0.971   1.155  |  0.956   1.154
+  0.514 0.264 |  0.970   1.155  |  0.960   1.120
+  0.604 0.364 |  0.970   1.170  |  0.954   1.059
+  0.694 0.481 |  0.971   1.196  |  0.949   1.095
+  0.771 0.595 |  0.970   1.218  |  0.947   1.122
+  0.862 0.743 |  0.967   1.225  |  0.940   1.152
+  0.939 0.882 |  0.966   1.232  |  0.938   1.152
+  1.025 1.050 |  0.963   1.244  |  0.933   1.183
+  1.114 1.242 |  0.959   1.239  |  0.926   1.166
+  1.197 1.434 |  0.954   1.238  |  0.922   1.167
+  1.307 1.707 |  0.948   1.236  |  0.914   1.164
+  1.383 1.914 |  0.941   1.218  |  0.916   1.124
+  1.454 2.115 |  0.935   1.224  |  0.912   1.136
+  1.543 2.381 |  0.928   1.220  |  0.898   1.137
+  1.626 2.644 |  0.919   1.206  |  0.890   1.150
+  1.714 2.939 |  0.911   1.217  |  0.882   1.141
+  1.785 3.186 |  0.904   1.214  |  0.877   1.162
+  1.895 3.591 |  0.892   1.208  |  0.866   1.107
+  1.969 3.875 |  0.884   1.209  |  0.863   1.141
+  reading frame 0/100001
+  reading frame 20000/100001
+  reading frame 40000/100001
+  reading frame 60000/100001
+  reading frame 80000/100001
+  reading frame 100000/100001
+
+165 windows of 600 frames. Implementation check, max |F_H(this) - F_H(dynasor)| = 1.55e-03
+COM MSD: D = 2.742 +/- 0.053 e-5 cm^2/s
+
+estimator                     D(Gamma fit), q<1    same, q>=0.17   D(HWHM), 0.4<q<1
+H, dynasor                      3.382 +/- 0.024     3.382 +/- 0.024      3.195 +/- 0.066
+H, this script                  3.388 +/- 0.024     3.388 +/- 0.024      3.205 +/- 0.067
+COM, same windows               2.643 +/- 0.010     2.643 +/- 0.010      2.547 +/- 0.038
+COM, 20 origins/window          2.593 +/- 0.012     2.593 +/- 0.012      2.444 +/- 0.024
+H, 20 origins/window            3.319 +/- 0.021     3.319 +/- 0.021      3.067 +/- 0.049
+
+   Q     Gamma/(hbar D_MSD Q^2):  COM(same win)  COM(multi)   H(multi)
+  0.117                            1.044        1.033      1.142
+  0.176                            1.037        1.025      1.135
+  0.268                            1.029        1.015      1.132
+  0.359                            1.028        1.013      1.141
+  0.421                            1.016        1.002      1.138
+  0.514                            0.995        0.988      1.144
+  0.604                            0.986        0.975      1.155
+  0.694                            0.981        0.969      1.177
+  0.771                            0.979        0.961      1.191
+  0.862                            0.970        0.953      1.205
+  0.939                            0.966        0.947      1.209
+  1.025                            0.961        0.943      1.219
+  1.114                            0.943        0.933      1.220
+  1.197                            0.928        0.923      1.218
+  1.307                            0.922        0.918      1.221
+  1.383                            0.904        0.911      1.216
+  1.454                            0.907        0.906      1.215
+  1.543                            0.898        0.897      1.209
+  1.626                            0.887        0.894      1.208
+  1.714                            0.887        0.884      1.202
+  1.785                            0.882        0.880      1.201
+  1.895                            0.877        0.874      1.197
+  1.969                            0.873        0.871      1.194
+
+Wrote /home/piotr/projects/SQUIP/running/runs/p4_glycine_charmm27_350K_s20261304/07_analyze_results/com_spectral_check.png

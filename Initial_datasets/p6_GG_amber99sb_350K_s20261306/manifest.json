@@ -1,0 +1,144 @@
+{
+  "stages": {
+    "prepare_system": {
+      "params": {
+        "molecule": "glycine",
+        "sequence": "GG",
+        "forcefield": "amber99sb",
+        "water_model": "tip4pew",
+        "nmol": 50,
+        "box_nm": 5.4,
+        "concentration_M": 0.0,
+        "seed": 20261306
+      },
+      "result": {
+        "gro": "/home/piotr/projects/SQUIP/running/runs/p6_GG_amber99sb_350K_s20261306/01_prepare_system/neutral.gro",
+        "top": "/home/piotr/projects/SQUIP/running/runs/p6_GG_amber99sb_350K_s20261306/01_prepare_system/topol.top",
+        "n_atoms": 20170,
+        "n_solute": 50
+      }
+    },
+    "energy_minimize": {
+      "params": {
+        "forcefield": "amber99sb",
+        "reproducible": false
+      },
+      "result": {
+        "gro": "/home/piotr/projects/SQUIP/running/runs/p6_GG_amber99sb_350K_s20261306/02_energy_minimize/em.gro",
+        "top": "/home/piotr/projects/SQUIP/running/runs/p6_GG_amber99sb_350K_s20261306/01_prepare_system/topol.top"
+      }
+    },
+    "nvt_equilibrate": {
+      "params": {
+        "forcefield": "amber99sb",
+        "temperature": 350.0,
+        "seed": 20261306,
+        "reproducible": false
+      },
+      "result": {
+        "gro": "/home/piotr/projects/SQUIP/running/runs/p6_GG_amber99sb_350K_s20261306/03_nvt_equilibrate/nvt.gro",
+        "cpt": "/home/piotr/projects/SQUIP/running/runs/p6_GG_amber99sb_350K_s20261306/03_nvt_equilibrate/nvt.cpt",
+        "top": "/home/piotr/projects/SQUIP/running/runs/p6_GG_amber99sb_350K_s20261306/01_prepare_system/topol.top"
+      }
+    },
+    "npt_equilibrate": {
+      "params": {
+        "forcefield": "amber99sb",
+        "temperature": 350.0,
+        "seed": 20261306,
+        "reproducible": false
+      },
+      "result": {
+        "gro": "/home/piotr/projects/SQUIP/running/runs/p6_GG_amber99sb_350K_s20261306/04_npt_equilibrate/npt.gro",
+        "cpt": "/home/piotr/projects/SQUIP/running/runs/p6_GG_amber99sb_350K_s20261306/04_npt_equilibrate/npt.cpt",
+        "top": "/home/piotr/projects/SQUIP/running/runs/p6_GG_amber99sb_350K_s20261306/01_prepare_system/topol.top",
+        "density": 1008.8702856826347,
+        "mean_box_nm": [
+          5.361365795135498,
+          5.361365795135498,
+          5.361365795135498
+        ],
+        "box_drift_nm_per_ns": 0.0012928858311757893
+      }
+    },
+    "production_md": {
+      "params": {
+        "forcefield": "amber99sb",
+        "temperature": 350.0,
+        "prod_ns": 10.0,
+        "frame_fs": 100.0,
+        "dt_fs": 2.0,
+        "seed": 20261306,
+        "reproducible": false
+      },
+      "result": {
+        "xtc": "/home/piotr/projects/SQUIP/running/runs/p6_GG_amber99sb_350K_s20261306/05_production_md/prod.xtc",
+        "tpr": "/home/piotr/projects/SQUIP/running/runs/p6_GG_amber99sb_350K_s20261306/05_production_md/prod.tpr",
+        "gro": "/home/piotr/projects/SQUIP/running/runs/p6_GG_amber99sb_350K_s20261306/05_production_md/prod.gro",
+        "cpt": "/home/piotr/projects/SQUIP/running/runs/p6_GG_amber99sb_350K_s20261306/05_production_md/prod.cpt",
+        "edr": "/home/piotr/projects/SQUIP/running/runs/p6_GG_amber99sb_350K_s20261306/05_production_md/prod.edr",
+        "top": "/home/piotr/projects/SQUIP/running/runs/p6_GG_amber99sb_350K_s20261306/01_prepare_system/topol.top",
+        "box_nm": [
+          5.361365795135498,
+          5.361365795135498,
+          5.361365795135498
+        ],
+        "mean_T_K": 349.86331863872255,
+        "mean_P_bar": -1.4762255334665348,
+        "sem_P_bar": 6.7102592779185315,
+        "n_frames": 100001
+      }
+    },
+    "compute_sqw": {
+      "params": {
+        "window_ps": 60.0,
+        "window_step": 0,
+        "q_max": 2.5,
+        "max_q_points": 500,
+        "num_q_bins": 30,
+        "n_blocks": 5,
+        "selection": "moltype Protein*"
+      },
+      "result": {
+        "arrays_npz": "/home/piotr/projects/SQUIP/running/runs/p6_GG_amber99sb_350K_s20261306/06_compute_sqw/GG_amber99sb_tip4pew_350K_solute_sqw_arrays.npz",
+        "n_blocks": 5,
+        "block_frames": 20000,
+        "n_selected_atoms": 850,
+        "n_atoms_total": 20170,
+        "averaged_npz": "/home/piotr/projects/SQUIP/running/runs/p6_GG_amber99sb_350K_s20261306/06_compute_sqw/GG_amber99sb_tip4pew_350K_solute_sqw_averaged.npz",
+        "neutron_npz": "/home/piotr/projects/SQUIP/running/runs/p6_GG_amber99sb_350K_s20261306/06_compute_sqw/GG_amber99sb_tip4pew_350K_solute_sqw_neutron.npz",
+        "tpr": "/home/piotr/projects/SQUIP/running/runs/p6_GG_amber99sb_350K_s20261306/05_production_md/prod.tpr",
+        "xtc": "/home/piotr/projects/SQUIP/running/runs/p6_GG_amber99sb_350K_s20261306/05_production_md/prod.xtc",
+        "box_nm": 5.361370086669922,
+        "n_frames": 100001,
+        "dt_fs": 100.00000149011612,
+        "window_size": 600,
+        "window_step": 600,
+        "f_incoh_t0_expected": 0.0421417947446703
+      }
+    },
+    "analyze_results": {
+      "params": {
+        "window_ps": 60.0,
+        "window_step": 0,
+        "q_max": 2.5,
+        "max_q_points": 500,
+        "num_q_bins": 30,
+        "n_blocks": 5,
+        "selection": "moltype Protein*",
+        "msd_check": true,
+        "fit_start_ps": 0.1,
+        "fit_end_ps": 30.0,
+        "q_max_fit": 1.0,
+        "viscosity_mpa_s": null,
+        "viscosity_source": ""
+      },
+      "result": {
+        "results_json": "/home/piotr/projects/SQUIP/running/runs/p6_GG_amber99sb_350K_s20261306/07_analyze_results/results.json",
+        "D_total_cm2_s": 1.8268724425073933e-05,
+        "D_H_cm2_s": 2.0926806499078115e-05,
+        "D_total_m2_s": 1.8268724425073933e-09
+      }
+    }
+  }
+}

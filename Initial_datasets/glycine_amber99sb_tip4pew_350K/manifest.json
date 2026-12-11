@@ -1,0 +1,144 @@
+{
+  "stages": {
+    "prepare_system": {
+      "params": {
+        "molecule": "glycine",
+        "sequence": "",
+        "forcefield": "amber99sb",
+        "water_model": "tip4pew",
+        "nmol": 50,
+        "box_nm": 5.4,
+        "concentration_M": 0.0,
+        "seed": 20261203
+      },
+      "result": {
+        "gro": "/home/piotr/projects/SQUIP/running/runs/glycine_amber99sb_tip4pew_350K/01_prepare_system/neutral.gro",
+        "top": "/home/piotr/projects/SQUIP/running/runs/glycine_amber99sb_tip4pew_350K/01_prepare_system/topol.top",
+        "n_atoms": 19972,
+        "n_solute": 50
+      }
+    },
+    "energy_minimize": {
+      "params": {
+        "forcefield": "amber99sb",
+        "reproducible": false
+      },
+      "result": {
+        "gro": "/home/piotr/projects/SQUIP/running/runs/glycine_amber99sb_tip4pew_350K/02_energy_minimize/em.gro",
+        "top": "/home/piotr/projects/SQUIP/running/runs/glycine_amber99sb_tip4pew_350K/01_prepare_system/topol.top"
+      }
+    },
+    "nvt_equilibrate": {
+      "params": {
+        "forcefield": "amber99sb",
+        "temperature": 350.0,
+        "seed": 20261203,
+        "reproducible": false
+      },
+      "result": {
+        "gro": "/home/piotr/projects/SQUIP/running/runs/glycine_amber99sb_tip4pew_350K/03_nvt_equilibrate/nvt.gro",
+        "cpt": "/home/piotr/projects/SQUIP/running/runs/glycine_amber99sb_tip4pew_350K/03_nvt_equilibrate/nvt.cpt",
+        "top": "/home/piotr/projects/SQUIP/running/runs/glycine_amber99sb_tip4pew_350K/01_prepare_system/topol.top"
+      }
+    },
+    "npt_equilibrate": {
+      "params": {
+        "forcefield": "amber99sb",
+        "temperature": 350.0,
+        "seed": 20261203,
+        "reproducible": false
+      },
+      "result": {
+        "gro": "/home/piotr/projects/SQUIP/running/runs/glycine_amber99sb_tip4pew_350K/04_npt_equilibrate/npt.gro",
+        "cpt": "/home/piotr/projects/SQUIP/running/runs/glycine_amber99sb_tip4pew_350K/04_npt_equilibrate/npt.cpt",
+        "top": "/home/piotr/projects/SQUIP/running/runs/glycine_amber99sb_tip4pew_350K/01_prepare_system/topol.top",
+        "density": 992.9838767265469,
+        "mean_box_nm": [
+          5.347926139831543,
+          5.347926139831543,
+          5.347926139831543
+        ],
+        "box_drift_nm_per_ns": -0.0031636868995964175
+      }
+    },
+    "production_md": {
+      "params": {
+        "forcefield": "amber99sb",
+        "temperature": 350.0,
+        "prod_ns": 10.0,
+        "frame_fs": 100.0,
+        "dt_fs": 2.0,
+        "seed": 20261203,
+        "reproducible": false
+      },
+      "result": {
+        "xtc": "/home/piotr/projects/SQUIP/running/runs/glycine_amber99sb_tip4pew_350K/05_production_md/prod.xtc",
+        "tpr": "/home/piotr/projects/SQUIP/running/runs/glycine_amber99sb_tip4pew_350K/05_production_md/prod.tpr",
+        "gro": "/home/piotr/projects/SQUIP/running/runs/glycine_amber99sb_tip4pew_350K/05_production_md/prod.gro",
+        "cpt": "/home/piotr/projects/SQUIP/running/runs/glycine_amber99sb_tip4pew_350K/05_production_md/prod.cpt",
+        "edr": "/home/piotr/projects/SQUIP/running/runs/glycine_amber99sb_tip4pew_350K/05_production_md/prod.edr",
+        "top": "/home/piotr/projects/SQUIP/running/runs/glycine_amber99sb_tip4pew_350K/01_prepare_system/topol.top",
+        "box_nm": [
+          5.347926139831543,
+          5.347926139831543,
+          5.347926139831543
+        ],
+        "mean_T_K": 349.9404448682635,
+        "mean_P_bar": 1.1784982697302693,
+        "sem_P_bar": 6.406480625883674,
+        "n_frames": 100001
+      }
+    },
+    "compute_sqw": {
+      "params": {
+        "window_ps": 60.0,
+        "window_step": 0,
+        "q_max": 2.5,
+        "max_q_points": 500,
+        "num_q_bins": 30,
+        "n_blocks": 5,
+        "selection": "moltype Protein*"
+      },
+      "result": {
+        "arrays_npz": "/home/piotr/projects/SQUIP/running/runs/glycine_amber99sb_tip4pew_350K/06_compute_sqw/glycine_amber99sb_tip4pew_350K_solute_sqw_arrays.npz",
+        "n_blocks": 5,
+        "block_frames": 20000,
+        "n_selected_atoms": 500,
+        "n_atoms_total": 19972,
+        "averaged_npz": "/home/piotr/projects/SQUIP/running/runs/glycine_amber99sb_tip4pew_350K/06_compute_sqw/glycine_amber99sb_tip4pew_350K_solute_sqw_averaged.npz",
+        "neutron_npz": "/home/piotr/projects/SQUIP/running/runs/glycine_amber99sb_tip4pew_350K/06_compute_sqw/glycine_amber99sb_tip4pew_350K_solute_sqw_neutron.npz",
+        "tpr": "/home/piotr/projects/SQUIP/running/runs/glycine_amber99sb_tip4pew_350K/05_production_md/prod.tpr",
+        "xtc": "/home/piotr/projects/SQUIP/running/runs/glycine_amber99sb_tip4pew_350K/05_production_md/prod.xtc",
+        "box_nm": 5.347929954528809,
+        "n_frames": 100001,
+        "dt_fs": 100.00000149011612,
+        "window_size": 600,
+        "window_step": 600,
+        "f_incoh_t0_expected": 0.025035049068696174
+      }
+    },
+    "analyze_results": {
+      "params": {
+        "window_ps": 60.0,
+        "window_step": 0,
+        "q_max": 2.5,
+        "max_q_points": 500,
+        "num_q_bins": 30,
+        "n_blocks": 5,
+        "selection": "moltype Protein*",
+        "msd_check": true,
+        "fit_start_ps": 0.1,
+        "fit_end_ps": 30.0,
+        "q_max_fit": 1.0,
+        "viscosity_mpa_s": null,
+        "viscosity_source": ""
+      },
+      "result": {
+        "results_json": "/home/piotr/projects/SQUIP/running/runs/glycine_amber99sb_tip4pew_350K/07_analyze_results/results.json",
+        "D_total_cm2_s": 2.843641691028029e-05,
+        "D_H_cm2_s": 3.393385134967107e-05,
+        "D_total_m2_s": 2.843641691028029e-09
+      }
+    }
+  }
+}
