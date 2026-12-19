@@ -1,0 +1,75 @@
+# This file was created Wed Dec 16 09:30:22 2026
+# Created by:
+#                      :-) GROMACS - gmx energy, 2024.4 (-:
+# 
+# Executable:   /opt/gromacs/bin/gmx
+# Data prefix:  /opt/gromacs
+# Working dir:  /home/piotr/projects/SQUIP/running/tree/AG_amber99sb_tip4pew_300K_n50_L5.4nm_s29332870/nvt_equilibrate
+# Command line:
+#   gmx energy -f /home/piotr/projects/SQUIP/running/tree/AG_amber99sb_tip4pew_300K_n50_L5.4nm_s29332870/nvt_equilibrate/nvt.edr -o /home/piotr/projects/SQUIP/running/tree/AG_amber99sb_tip4pew_300K_n50_L5.4nm_s29332870/nvt_equilibrate/temperature.xvg -b 50
+# gmx energy is part of G R O M A C S:
+#
+# Giant Rising Ordinary Mutants for A Clerical Setup
+#
+@    title "GROMACS Energies"
+@    xaxis  label "Time (ps)"
+@    yaxis  label "(K)"
+@TYPE xy
+@ view 0.15, 0.15, 0.75, 0.85
+@ legend on
+@ legend box on
+@ legend loctype view
+@ legend 0.78, 0.8
+@ legend length 2
+@ s0 legend "Temperature"
+   50.000000  300.729126
+   51.000000  307.811310
+   52.000000  300.696716
+   53.000000  302.762360
+   54.000000  298.282623
+   55.000000  299.980560
+   56.000000  298.793793
+   57.000000  301.036041
+   58.000000  296.542297
+   59.000000  301.257355
+   60.000000  300.017181
+   61.000000  302.952484
+   62.000000  301.296173
+   63.000000  303.029297
+   64.000000  298.326843
+   65.000000  304.337494
+   66.000000  301.370789
+   67.000000  300.401459
+   68.000000  299.909973
+   69.000000  301.336670
+   70.000000  296.413361
+   71.000000  302.758575
+   72.000000  303.197144
+   73.000000  300.324951
+   74.000000  299.026367
+   75.000000  302.154907
+   76.000000  300.636200
+   77.000000  299.303223
+   78.000000  297.541840
+   79.000000  299.993073
+   80.000000  299.481750
+   81.000000  296.996552
+   82.000000  299.577728
+   83.000000  298.033234
+   84.000000  300.560455
+   85.000000  299.251801
+   86.000000  301.154388
+   87.000000  300.541351
+   88.000000  299.983215
+   89.000000  298.914124
+   90.000000  306.095337
+   91.000000  299.255981
+   92.000000  298.347443
+   93.000000  298.452362
+   94.000000  302.114410
+   95.000000  301.249695
+   96.000000  302.204865
+   97.000000  300.321075
+   98.000000  295.791046
+   99.000000  297.161530
+  100.000000  303.075043

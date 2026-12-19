@@ -1,0 +1,1 @@
+["npt_equilibrate", {"nvt_result": {"__tb_type__": "ref", "index": [], "name": "GG_amber99sb_tip4pew_300K_n50_L5.4nm_s12339023/nvt_equilibrate"}, "params": {"forcefield": "amber99sb", "reproducible": false, "seed": 12339023, "temperature": 300.0}}]

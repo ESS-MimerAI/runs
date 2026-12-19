@@ -1,0 +1,18 @@
+{
+  "params": {
+    "forcefield": "amber99sb",
+    "temperature": 300.0,
+    "prod_ns": 10.0,
+    "frame_fs": 100.0,
+    "dt_fs": 2.0,
+    "seed": 80466593,
+    "reproducible": false
+  },
+  "mean_box_nm": [
+    5.326478004455566,
+    5.326478004455566,
+    5.326478004455566
+  ],
+  "npt_gro_sha256": "6932d07c81c6c6e2a71f782d6f1dc35d8f1d31dff07ed20ab33961ecccaeb69b",
+  "top_sha256": "d2badea17122a1ef91de64f4af2d7106cd0c31e58a206c10e1f18a9df4ba94f5"
+}

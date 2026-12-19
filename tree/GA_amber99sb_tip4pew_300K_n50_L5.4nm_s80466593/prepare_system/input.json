@@ -1,0 +1,1 @@
+["prepare_system", {"params": {"box_nm": 5.4, "concentration_M": 0.0, "forcefield": "amber99sb", "molecule": "glycine", "nmol": 50, "seed": 80466593, "sequence": "GA", "water_model": "tip4pew"}}]

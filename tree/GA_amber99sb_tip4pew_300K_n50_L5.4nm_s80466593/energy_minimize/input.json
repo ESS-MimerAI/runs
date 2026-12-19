@@ -1,0 +1,1 @@
+["energy_minimize", {"params": {"forcefield": "amber99sb", "reproducible": false}, "system": {"__tb_type__": "ref", "index": [], "name": "GA_amber99sb_tip4pew_300K_n50_L5.4nm_s80466593/prepare_system"}}]
